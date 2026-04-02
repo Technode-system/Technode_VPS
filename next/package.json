@@ -18,7 +18,8 @@
     "prisma:migrate": "prisma migrate dev",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "dev:webpack": "npm run prisma:prepare && sh -c \"echo [bundler] Webpack && next dev --webpack\""
+    "dev:webpack": "npm run prisma:prepare && sh -c \"echo [bundler] Webpack && next dev --webpack\"",
+    "test:flow": "tsx --test ../test/flow/regression/run.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",
