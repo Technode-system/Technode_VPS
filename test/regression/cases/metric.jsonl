@@ -3,3 +3,5 @@
 {"name":"reject unsupported metric ' '","kind":"metric","input":" ","expected":null}
 {"name":"reject unsupported metric '\\t'","kind":"metric","input":"\t","expected":null}
 {"name":"reject unsupported metric '0x10'","kind":"metric","input":"0x10","expected":null}
+{"name":"reject unsupported metric '0b11'","kind":"metric","input":"0b11","expected":null}
+{"name":"reject unsupported metric 'Infinity'","kind":"metric","input":"Infinity","expected":null}
