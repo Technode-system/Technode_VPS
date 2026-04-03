@@ -14,7 +14,13 @@ export function parseFlowMetricNumber(value: unknown) {
   }
 
   if (typeof value === "string") {
-    const parsed = Number.parseFloat(value)
+    const text = value.trim()
+    // Require the whole reading to be a decimal number, rather than accepting
+    // a numeric prefix such as "12 litres", "1,000" or "2e+".
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)) {
+      return null
+    }
+    const parsed = Number(text)
     if (Number.isFinite(parsed)) {
       return parsed
     }

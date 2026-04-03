@@ -47,3 +47,5 @@ pnpm-debug.log*
 
 skills-lock.json
 .agents
+
+/local-docs/
