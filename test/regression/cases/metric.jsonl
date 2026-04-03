@@ -1,1 +1,3 @@
 {"name":"reject a rate with a unit suffix","kind":"metric","input":"12.5 litres","expected":null}
+{"name":"reject unsupported metric ''","kind":"metric","input":"","expected":null}
+{"name":"reject unsupported metric ' '","kind":"metric","input":" ","expected":null}
