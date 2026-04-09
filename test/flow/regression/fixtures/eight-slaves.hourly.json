@@ -1,0 +1,2990 @@
+{
+  "schemaVersion": 1,
+  "profile": "eight-slaves",
+  "purpose": "Eight independent counters on the same unit.",
+  "family": "hourly",
+  "rows": [
+    {
+      "timestamp": "2026-06-14T12:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1000,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2000,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 3,
+          "Totalize": 3000,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 4,
+          "Totalize": 4000,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 5,
+          "Totalize": 5000,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 6,
+          "Totalize": 6000,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 7,
+          "Totalize": 7000,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 8,
+          "Totalize": 8000,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T12:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1002,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2003,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 6,
+          "Totalize": 3004,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 8,
+          "Totalize": 4005,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 10,
+          "Totalize": 5006,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 12,
+          "Totalize": 6007,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 14,
+          "Totalize": 7008,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 16,
+          "Totalize": 8009,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T13:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1004,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2006,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 9,
+          "Totalize": 3008,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 12,
+          "Totalize": 4010,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 15,
+          "Totalize": 5012,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 18,
+          "Totalize": 6014,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 21,
+          "Totalize": 7016,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 24,
+          "Totalize": 8018,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T13:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1006,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2009,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 12,
+          "Totalize": 3012,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 16,
+          "Totalize": 4015,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 20,
+          "Totalize": 5018,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 24,
+          "Totalize": 6021,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 28,
+          "Totalize": 7024,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 32,
+          "Totalize": 8027,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T14:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1008,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2012,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 15,
+          "Totalize": 3016,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 20,
+          "Totalize": 4020,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 25,
+          "Totalize": 5024,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 30,
+          "Totalize": 6028,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 35,
+          "Totalize": 7032,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 40,
+          "Totalize": 8036,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T14:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1010,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2015,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 18,
+          "Totalize": 3020,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 24,
+          "Totalize": 4025,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 30,
+          "Totalize": 5030,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 36,
+          "Totalize": 6035,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 42,
+          "Totalize": 7040,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 48,
+          "Totalize": 8045,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T15:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1012,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2018,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 21,
+          "Totalize": 3024,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 28,
+          "Totalize": 4030,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 35,
+          "Totalize": 5036,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 42,
+          "Totalize": 6042,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 49,
+          "Totalize": 7048,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 56,
+          "Totalize": 8054,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T15:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1014,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2021,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 3,
+          "Totalize": 3028,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 4,
+          "Totalize": 4035,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 5,
+          "Totalize": 5042,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 6,
+          "Totalize": 6049,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 7,
+          "Totalize": 7056,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 8,
+          "Totalize": 8063,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T16:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1016,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2024,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 6,
+          "Totalize": 3032,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 8,
+          "Totalize": 4040,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 10,
+          "Totalize": 5048,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 12,
+          "Totalize": 6056,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 14,
+          "Totalize": 7064,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 16,
+          "Totalize": 8072,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T16:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1018,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2027,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 9,
+          "Totalize": 3036,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 12,
+          "Totalize": 4045,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 15,
+          "Totalize": 5054,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 18,
+          "Totalize": 6063,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 21,
+          "Totalize": 7072,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 24,
+          "Totalize": 8081,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T17:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1020,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2030,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 12,
+          "Totalize": 3040,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 16,
+          "Totalize": 4050,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 20,
+          "Totalize": 5060,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 24,
+          "Totalize": 6070,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 28,
+          "Totalize": 7080,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 32,
+          "Totalize": 8090,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T17:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1022,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2033,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 15,
+          "Totalize": 3044,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 20,
+          "Totalize": 4055,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 25,
+          "Totalize": 5066,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 30,
+          "Totalize": 6077,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 35,
+          "Totalize": 7088,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 40,
+          "Totalize": 8099,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T18:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1024,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2036,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 18,
+          "Totalize": 3048,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 24,
+          "Totalize": 4060,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 30,
+          "Totalize": 5072,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 36,
+          "Totalize": 6084,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 42,
+          "Totalize": 7096,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 48,
+          "Totalize": 8108,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T18:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1026,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2039,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 21,
+          "Totalize": 3052,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 28,
+          "Totalize": 4065,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 35,
+          "Totalize": 5078,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 42,
+          "Totalize": 6091,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 49,
+          "Totalize": 7104,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 56,
+          "Totalize": 8117,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T19:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1028,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2042,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 3,
+          "Totalize": 3056,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 4,
+          "Totalize": 4070,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 5,
+          "Totalize": 5084,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 6,
+          "Totalize": 6098,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 7,
+          "Totalize": 7112,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 8,
+          "Totalize": 8126,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T19:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1030,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2045,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 6,
+          "Totalize": 3060,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 8,
+          "Totalize": 4075,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 10,
+          "Totalize": 5090,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 12,
+          "Totalize": 6105,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 14,
+          "Totalize": 7120,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 16,
+          "Totalize": 8135,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T20:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1032,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2048,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 9,
+          "Totalize": 3064,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 12,
+          "Totalize": 4080,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 15,
+          "Totalize": 5096,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 18,
+          "Totalize": 6112,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 21,
+          "Totalize": 7128,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 24,
+          "Totalize": 8144,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T20:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1034,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2051,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 12,
+          "Totalize": 3068,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 16,
+          "Totalize": 4085,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 20,
+          "Totalize": 5102,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 24,
+          "Totalize": 6119,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 28,
+          "Totalize": 7136,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 32,
+          "Totalize": 8153,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T21:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1036,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2054,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 15,
+          "Totalize": 3072,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 20,
+          "Totalize": 4090,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 25,
+          "Totalize": 5108,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 30,
+          "Totalize": 6126,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 35,
+          "Totalize": 7144,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 40,
+          "Totalize": 8162,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T21:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1038,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2057,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 18,
+          "Totalize": 3076,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 24,
+          "Totalize": 4095,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 30,
+          "Totalize": 5114,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 36,
+          "Totalize": 6133,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 42,
+          "Totalize": 7152,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 48,
+          "Totalize": 8171,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T22:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1040,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2060,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 21,
+          "Totalize": 3080,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 28,
+          "Totalize": 4100,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 35,
+          "Totalize": 5120,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 42,
+          "Totalize": 6140,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 49,
+          "Totalize": 7160,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 56,
+          "Totalize": 8180,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T22:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1042,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2063,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 3,
+          "Totalize": 3084,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 4,
+          "Totalize": 4105,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 5,
+          "Totalize": 5126,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 6,
+          "Totalize": 6147,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 7,
+          "Totalize": 7168,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 8,
+          "Totalize": 8189,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T23:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1044,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2066,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 6,
+          "Totalize": 3088,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 8,
+          "Totalize": 4110,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 10,
+          "Totalize": 5132,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 12,
+          "Totalize": 6154,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 14,
+          "Totalize": 7176,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 16,
+          "Totalize": 8198,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T23:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1046,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2069,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 9,
+          "Totalize": 3092,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 12,
+          "Totalize": 4115,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 15,
+          "Totalize": 5138,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 18,
+          "Totalize": 6161,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 21,
+          "Totalize": 7184,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 24,
+          "Totalize": 8207,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1048,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2072,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 12,
+          "Totalize": 3096,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 16,
+          "Totalize": 4120,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 20,
+          "Totalize": 5144,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 24,
+          "Totalize": 6168,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 28,
+          "Totalize": 7192,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 32,
+          "Totalize": 8216,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T00:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1050,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2075,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 15,
+          "Totalize": 3100,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 20,
+          "Totalize": 4125,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 25,
+          "Totalize": 5150,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 30,
+          "Totalize": 6175,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 35,
+          "Totalize": 7200,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 40,
+          "Totalize": 8225,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T01:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1052,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2078,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 18,
+          "Totalize": 3104,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 24,
+          "Totalize": 4130,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 30,
+          "Totalize": 5156,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 36,
+          "Totalize": 6182,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 42,
+          "Totalize": 7208,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 48,
+          "Totalize": 8234,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T01:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1054,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2081,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 21,
+          "Totalize": 3108,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 28,
+          "Totalize": 4135,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 35,
+          "Totalize": 5162,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 42,
+          "Totalize": 6189,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 49,
+          "Totalize": 7216,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 56,
+          "Totalize": 8243,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T02:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1056,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2084,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 3,
+          "Totalize": 3112,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 4,
+          "Totalize": 4140,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 5,
+          "Totalize": 5168,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 6,
+          "Totalize": 6196,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 7,
+          "Totalize": 7224,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 8,
+          "Totalize": 8252,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T02:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1058,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2087,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 6,
+          "Totalize": 3116,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 8,
+          "Totalize": 4145,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 10,
+          "Totalize": 5174,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 12,
+          "Totalize": 6203,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 14,
+          "Totalize": 7232,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 16,
+          "Totalize": 8261,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T03:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1060,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2090,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 9,
+          "Totalize": 3120,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 12,
+          "Totalize": 4150,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 15,
+          "Totalize": 5180,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 18,
+          "Totalize": 6210,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 21,
+          "Totalize": 7240,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 24,
+          "Totalize": 8270,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T03:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1062,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2093,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 12,
+          "Totalize": 3124,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 16,
+          "Totalize": 4155,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 20,
+          "Totalize": 5186,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 24,
+          "Totalize": 6217,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 28,
+          "Totalize": 7248,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 32,
+          "Totalize": 8279,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T04:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1064,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2096,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 15,
+          "Totalize": 3128,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 20,
+          "Totalize": 4160,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 25,
+          "Totalize": 5192,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 30,
+          "Totalize": 6224,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 35,
+          "Totalize": 7256,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 40,
+          "Totalize": 8288,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T04:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1066,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2099,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 18,
+          "Totalize": 3132,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 24,
+          "Totalize": 4165,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 30,
+          "Totalize": 5198,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 36,
+          "Totalize": 6231,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 42,
+          "Totalize": 7264,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 48,
+          "Totalize": 8297,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T05:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1068,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2102,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 21,
+          "Totalize": 3136,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 28,
+          "Totalize": 4170,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 35,
+          "Totalize": 5204,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 42,
+          "Totalize": 6238,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 49,
+          "Totalize": 7272,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 56,
+          "Totalize": 8306,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T05:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1070,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2105,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 3,
+          "Totalize": 3140,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 4,
+          "Totalize": 4175,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 5,
+          "Totalize": 5210,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 6,
+          "Totalize": 6245,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 7,
+          "Totalize": 7280,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 8,
+          "Totalize": 8315,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1072,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2108,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 6,
+          "Totalize": 3144,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 8,
+          "Totalize": 4180,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 10,
+          "Totalize": 5216,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 12,
+          "Totalize": 6252,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 14,
+          "Totalize": 7288,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 16,
+          "Totalize": 8324,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T06:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1074,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2111,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 9,
+          "Totalize": 3148,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 12,
+          "Totalize": 4185,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 15,
+          "Totalize": 5222,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 18,
+          "Totalize": 6259,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 21,
+          "Totalize": 7296,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 24,
+          "Totalize": 8333,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T07:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1076,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2114,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 12,
+          "Totalize": 3152,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 16,
+          "Totalize": 4190,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 20,
+          "Totalize": 5228,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 24,
+          "Totalize": 6266,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 28,
+          "Totalize": 7304,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 32,
+          "Totalize": 8342,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T07:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1078,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2117,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 15,
+          "Totalize": 3156,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 20,
+          "Totalize": 4195,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 25,
+          "Totalize": 5234,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 30,
+          "Totalize": 6273,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 35,
+          "Totalize": 7312,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 40,
+          "Totalize": 8351,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T08:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1080,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2120,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 18,
+          "Totalize": 3160,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 24,
+          "Totalize": 4200,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 30,
+          "Totalize": 5240,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 36,
+          "Totalize": 6280,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 42,
+          "Totalize": 7320,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 48,
+          "Totalize": 8360,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T08:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1082,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2123,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 21,
+          "Totalize": 3164,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 28,
+          "Totalize": 4205,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 35,
+          "Totalize": 5246,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 42,
+          "Totalize": 6287,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 49,
+          "Totalize": 7328,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 56,
+          "Totalize": 8369,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T09:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1084,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2126,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 3,
+          "Totalize": 3168,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 4,
+          "Totalize": 4210,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 5,
+          "Totalize": 5252,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 6,
+          "Totalize": 6294,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 7,
+          "Totalize": 7336,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 8,
+          "Totalize": 8378,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T09:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1086,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2129,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 6,
+          "Totalize": 3172,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 8,
+          "Totalize": 4215,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 10,
+          "Totalize": 5258,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 12,
+          "Totalize": 6301,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 14,
+          "Totalize": 7344,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 16,
+          "Totalize": 8387,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1088,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2132,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 9,
+          "Totalize": 3176,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 12,
+          "Totalize": 4220,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 15,
+          "Totalize": 5264,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 18,
+          "Totalize": 6308,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 21,
+          "Totalize": 7352,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 24,
+          "Totalize": 8396,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1090,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2135,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 12,
+          "Totalize": 3180,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 16,
+          "Totalize": 4225,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 20,
+          "Totalize": 5270,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 24,
+          "Totalize": 6315,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 28,
+          "Totalize": 7360,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 32,
+          "Totalize": 8405,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T11:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1092,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2138,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 15,
+          "Totalize": 3184,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 20,
+          "Totalize": 4230,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 25,
+          "Totalize": 5276,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 30,
+          "Totalize": 6322,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 35,
+          "Totalize": 7368,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 40,
+          "Totalize": 8414,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T11:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1094,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2141,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 18,
+          "Totalize": 3188,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 24,
+          "Totalize": 4235,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 30,
+          "Totalize": 5282,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 36,
+          "Totalize": 6329,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 42,
+          "Totalize": 7376,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 48,
+          "Totalize": 8423,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T12:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1096,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2144,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 21,
+          "Totalize": 3192,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 28,
+          "Totalize": 4240,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 35,
+          "Totalize": 5288,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 42,
+          "Totalize": 6336,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 49,
+          "Totalize": 7384,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 56,
+          "Totalize": 8432,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T12:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1098,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2147,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 3,
+          "Totalize": 3196,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 4,
+          "Totalize": 4245,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 5,
+          "Totalize": 5294,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 6,
+          "Totalize": 6343,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 7,
+          "Totalize": 7392,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 8,
+          "Totalize": 8441,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T13:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1100,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2150,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 6,
+          "Totalize": 3200,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 8,
+          "Totalize": 4250,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 10,
+          "Totalize": 5300,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 12,
+          "Totalize": 6350,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 14,
+          "Totalize": 7400,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 16,
+          "Totalize": 8450,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T13:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1102,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2153,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 9,
+          "Totalize": 3204,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 12,
+          "Totalize": 4255,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 15,
+          "Totalize": 5306,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 18,
+          "Totalize": 6357,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 21,
+          "Totalize": 7408,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 24,
+          "Totalize": 8459,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T14:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1104,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2156,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 12,
+          "Totalize": 3208,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 16,
+          "Totalize": 4260,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 20,
+          "Totalize": 5312,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 24,
+          "Totalize": 6364,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 28,
+          "Totalize": 7416,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 32,
+          "Totalize": 8468,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T14:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1106,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2159,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 15,
+          "Totalize": 3212,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 20,
+          "Totalize": 4265,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 25,
+          "Totalize": 5318,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 30,
+          "Totalize": 6371,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 35,
+          "Totalize": 7424,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 40,
+          "Totalize": 8477,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T15:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1108,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2162,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 18,
+          "Totalize": 3216,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 24,
+          "Totalize": 4270,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 30,
+          "Totalize": 5324,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 36,
+          "Totalize": 6378,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 42,
+          "Totalize": 7432,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 48,
+          "Totalize": 8486,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T15:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1110,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2165,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 21,
+          "Totalize": 3220,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 28,
+          "Totalize": 4275,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 35,
+          "Totalize": 5330,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 42,
+          "Totalize": 6385,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 49,
+          "Totalize": 7440,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 56,
+          "Totalize": 8495,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T16:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1112,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2168,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 3,
+          "Totalize": 3224,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 4,
+          "Totalize": 4280,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 5,
+          "Totalize": 5336,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 6,
+          "Totalize": 6392,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 7,
+          "Totalize": 7448,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 8,
+          "Totalize": 8504,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T16:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1114,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2171,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 6,
+          "Totalize": 3228,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 8,
+          "Totalize": 4285,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 10,
+          "Totalize": 5342,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 12,
+          "Totalize": 6399,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 14,
+          "Totalize": 7456,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 16,
+          "Totalize": 8513,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T17:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1116,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2174,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 9,
+          "Totalize": 3232,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 12,
+          "Totalize": 4290,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 15,
+          "Totalize": 5348,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 18,
+          "Totalize": 6406,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 21,
+          "Totalize": 7464,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 24,
+          "Totalize": 8522,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T17:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1118,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2177,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 12,
+          "Totalize": 3236,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 16,
+          "Totalize": 4295,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 20,
+          "Totalize": 5354,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 24,
+          "Totalize": 6413,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 28,
+          "Totalize": 7472,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 32,
+          "Totalize": 8531,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T18:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1120,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2180,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 15,
+          "Totalize": 3240,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 20,
+          "Totalize": 4300,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 25,
+          "Totalize": 5360,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 30,
+          "Totalize": 6420,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 35,
+          "Totalize": 7480,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 40,
+          "Totalize": 8540,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T18:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1122,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2183,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 18,
+          "Totalize": 3244,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 24,
+          "Totalize": 4305,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 30,
+          "Totalize": 5366,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 36,
+          "Totalize": 6427,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 42,
+          "Totalize": 7488,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 48,
+          "Totalize": 8549,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T19:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1124,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2186,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 21,
+          "Totalize": 3248,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 28,
+          "Totalize": 4310,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 35,
+          "Totalize": 5372,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 42,
+          "Totalize": 6434,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 49,
+          "Totalize": 7496,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 56,
+          "Totalize": 8558,
+          "name": "Meter 8"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T19:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1126,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2189,
+          "name": "Meter 2"
+        },
+        "slave-3": {
+          "Flow Rate": 3,
+          "Totalize": 3252,
+          "name": "Meter 3"
+        },
+        "slave-4": {
+          "Flow Rate": 4,
+          "Totalize": 4315,
+          "name": "Meter 4"
+        },
+        "slave-5": {
+          "Flow Rate": 5,
+          "Totalize": 5378,
+          "name": "Meter 5"
+        },
+        "slave-6": {
+          "Flow Rate": 6,
+          "Totalize": 6441,
+          "name": "Meter 6"
+        },
+        "slave-7": {
+          "Flow Rate": 7,
+          "Totalize": 7504,
+          "name": "Meter 7"
+        },
+        "slave-8": {
+          "Flow Rate": 8,
+          "Totalize": 8567,
+          "name": "Meter 8"
+        }
+      }
+    }
+  ],
+  "options": {
+    "range": "24h",
+    "now": "2026-06-15T12:15:00.000Z"
+  },
+  "expected": [
+    {
+      "date": "2026-06-14T13:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-14T14:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-14T15:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-14T16:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-14T17:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-14T18:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-14T19:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-14T20:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-14T21:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-14T22:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-14T23:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T00:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T01:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T02:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T03:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T04:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T05:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T06:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T07:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T08:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T09:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T10:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T11:00:00.000Z",
+      "consumption": 44
+    },
+    {
+      "date": "2026-06-15T12:00:00.000Z",
+      "consumption": 44
+    }
+  ]
+}
