@@ -1,0 +1,1699 @@
+{
+  "schemaVersion": 1,
+  "profile": "large-counters",
+  "purpose": "Large finite counters retain their increments.",
+  "family": "normalization",
+  "cases": [
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628776,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629776,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628776,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629776,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628778,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629779,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628778,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629779,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628780,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629782,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628780,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629782,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628782,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629785,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628782,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629785,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628784,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629788,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628784,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629788,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628786,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629791,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628786,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629791,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628788,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629794,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628788,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629794,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628790,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629797,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628790,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629797,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628792,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629800,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628792,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629800,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628794,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629803,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628794,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629803,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628796,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629806,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628796,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629806,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628798,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629809,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628798,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629809,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628800,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629812,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628800,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629812,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628802,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629815,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628802,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629815,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628804,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629818,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628804,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629818,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628806,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629821,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628806,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629821,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628808,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629824,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628808,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629824,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628810,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629827,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628810,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629827,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628812,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629830,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628812,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629830,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628814,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629833,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628814,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629833,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628816,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629836,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628816,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629836,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628818,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629839,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628818,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629839,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628820,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629842,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628820,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629842,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628822,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629845,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628822,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629845,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628824,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629848,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628824,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629848,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628826,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629851,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628826,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629851,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628828,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629854,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628828,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629854,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628830,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629857,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628830,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629857,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628832,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629860,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628832,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629860,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628834,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629863,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628834,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629863,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628836,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629866,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628836,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629866,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628838,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629869,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628838,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629869,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628840,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629872,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628840,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629872,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628842,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629875,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628842,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629875,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628844,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629878,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628844,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629878,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628846,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629881,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628846,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629881,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628848,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629884,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628848,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629884,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628850,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629887,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628850,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629887,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628852,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629890,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628852,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629890,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628854,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629893,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628854,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629893,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628856,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629896,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628856,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629896,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628858,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629899,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628858,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629899,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628860,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629902,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628860,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629902,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628862,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629905,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628862,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629905,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628864,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629908,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628864,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629908,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628866,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629911,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628866,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629911,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628868,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629914,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628868,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629914,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628870,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629917,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628870,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629917,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628872,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629920,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628872,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629920,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628874,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629923,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628874,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629923,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628876,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629926,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628876,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629926,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628878,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629929,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628878,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629929,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628880,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629932,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628880,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629932,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628882,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629935,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628882,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629935,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628884,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629938,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628884,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629938,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628886,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629941,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628886,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629941,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628888,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629944,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628888,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629944,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628890,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629947,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1099511628890,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 1099511629947,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628892,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629950,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1099511628892,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 1099511629950,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628894,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629953,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1099511628894,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 1099511629953,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628896,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629956,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1099511628896,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 1099511629956,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628898,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629959,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1099511628898,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 1099511629959,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628900,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629962,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1099511628900,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 1099511629962,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628902,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629965,
+          "name": "Meter 2"
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1099511628902,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 1099511629965,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "input": null,
+      "expected": {}
+    },
+    {
+      "input": [],
+      "expected": {}
+    },
+    {
+      "input": "offline",
+      "expected": {}
+    },
+    {
+      "input": 42,
+      "expected": {}
+    },
+    {
+      "input": {},
+      "expected": {}
+    },
+    {
+      "input": {
+        "Flow Rate": "bad",
+        "Totalize": null
+      },
+      "expected": {}
+    }
+  ]
+}
