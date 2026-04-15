@@ -1,0 +1,875 @@
+{
+  "schemaVersion": 1,
+  "profile": "rate-only",
+  "purpose": "Rates without counters produce zero consumption.",
+  "family": "weekly",
+  "rows": [
+    {
+      "timestamp": "2026-06-08T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-08T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-09T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-09T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-10T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-10T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-11T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-11T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-12T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-12T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-13T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-13T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-16T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-16T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-17T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-17T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-18T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-18T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-19T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-19T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-20T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-20T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-21T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-21T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-22T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-22T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-23T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-23T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-24T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-24T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-25T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-25T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-26T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-26T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-27T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-27T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-28T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-28T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-29T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-29T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-30T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-30T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-01T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-01T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-02T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-02T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-03T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-03T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-04T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-04T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-05T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-05T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-06T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-06T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-07T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-07T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-08T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-08T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-09T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-07-09T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "name": "Meter 2"
+        }
+      }
+    }
+  ],
+  "options": {
+    "meterKey": "slave-1",
+    "range": "7d",
+    "now": "2026-06-15T12:15:00.000Z"
+  },
+  "expected": [
+    {
+      "date": "2026-06-09T00:00:00.000Z",
+      "consumption": 0
+    },
+    {
+      "date": "2026-06-10T00:00:00.000Z",
+      "consumption": 0
+    },
+    {
+      "date": "2026-06-11T00:00:00.000Z",
+      "consumption": 0
+    },
+    {
+      "date": "2026-06-12T00:00:00.000Z",
+      "consumption": 0
+    },
+    {
+      "date": "2026-06-13T00:00:00.000Z",
+      "consumption": 0
+    },
+    {
+      "date": "2026-06-14T00:00:00.000Z",
+      "consumption": 0
+    },
+    {
+      "date": "2026-06-15T00:00:00.000Z",
+      "consumption": 0
+    }
+  ]
+}
