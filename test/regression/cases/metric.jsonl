@@ -11,3 +11,5 @@
 {"name":"reject unsupported metric None","kind":"metric","input":null,"expected":null}
 {"name":"reject unsupported metric True","kind":"metric","input":true,"expected":null}
 {"name":"reject unsupported metric False","kind":"metric","input":false,"expected":null}
+{"name":"reject unsupported metric []","kind":"metric","input":[],"expected":null}
+{"name":"reject unsupported metric {}","kind":"metric","input":{},"expected":null}
