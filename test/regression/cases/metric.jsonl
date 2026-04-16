@@ -7,3 +7,5 @@
 {"name":"reject unsupported metric 'Infinity'","kind":"metric","input":"Infinity","expected":null}
 {"name":"reject unsupported metric '-Infinity'","kind":"metric","input":"-Infinity","expected":null}
 {"name":"reject unsupported metric 'NaN'","kind":"metric","input":"NaN","expected":null}
+{"name":"reject unsupported metric '1_000'","kind":"metric","input":"1_000","expected":null}
+{"name":"reject unsupported metric None","kind":"metric","input":null,"expected":null}
