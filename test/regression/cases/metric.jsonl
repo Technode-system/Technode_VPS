@@ -17,3 +17,5 @@
 {"name":"handle numeric boundary 0","kind":"metric","input":0,"expected":0}
 {"name":"handle numeric boundary -12.5","kind":"metric","input":-12.5,"expected":-12.5}
 {"name":"handle numeric boundary 0.125","kind":"metric","input":0.125,"expected":0.125}
+{"name":"handle numeric boundary '+.5'","kind":"metric","input":"+.5","expected":0.5}
+{"name":"handle numeric boundary '-.5'","kind":"metric","input":"-.5","expected":-0.5}
