@@ -13,3 +13,5 @@
 {"name":"reject unsupported metric False","kind":"metric","input":false,"expected":null}
 {"name":"reject unsupported metric []","kind":"metric","input":[],"expected":null}
 {"name":"reject unsupported metric {}","kind":"metric","input":{},"expected":null}
+{"name":"reject unsupported metric [5]","kind":"metric","input":[5],"expected":null}
+{"name":"handle numeric boundary 0","kind":"metric","input":0,"expected":0}
