@@ -9,3 +9,5 @@
 {"name":"reject unsupported metric 'NaN'","kind":"metric","input":"NaN","expected":null}
 {"name":"reject unsupported metric '1_000'","kind":"metric","input":"1_000","expected":null}
 {"name":"reject unsupported metric None","kind":"metric","input":null,"expected":null}
+{"name":"reject unsupported metric True","kind":"metric","input":true,"expected":null}
+{"name":"reject unsupported metric False","kind":"metric","input":false,"expected":null}
