@@ -21,3 +21,5 @@
 {"name":"handle numeric boundary '-.5'","kind":"metric","input":"-.5","expected":-0.5}
 {"name":"handle numeric boundary '1.'","kind":"metric","input":"1.","expected":1}
 {"name":"handle numeric boundary '001'","kind":"metric","input":"001","expected":1}
+{"name":"handle numeric boundary '+12'","kind":"metric","input":"+12","expected":12}
+{"name":"handle numeric boundary '1E-2'","kind":"metric","input":"1E-2","expected":0.01}
