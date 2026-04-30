@@ -25,3 +25,5 @@
 {"name":"handle numeric boundary '1E-2'","kind":"metric","input":"1E-2","expected":0.01}
 {"name":"handle numeric boundary '1e309'","kind":"metric","input":"1e309","expected":null}
 {"name":"handle numeric boundary '\\xa0 12.5\\xa0'","kind":"metric","input":"  12.5 ","expected":12.5}
+{"name":"reject metric '-83.5%'","kind":"metric","input":"-83.5%","expected":null}
+{"name":"parse metric '0.5'","kind":"metric","input":"0.5","expected":0.5}
