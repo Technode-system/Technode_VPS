@@ -33,3 +33,5 @@
 {"name":"parse metric ' 53.125 '","kind":"metric","input":" 53.125 ","expected":53.125}
 {"name":"reject metric '48/s'","kind":"metric","input":"48/s","expected":null}
 {"name":"reject metric '-30.5e'","kind":"metric","input":"-30.5e","expected":null}
+{"name":"reject metric '85/s'","kind":"metric","input":"85/s","expected":null}
+{"name":"reject metric '-60.125e+'","kind":"metric","input":"-60.125e+","expected":null}
