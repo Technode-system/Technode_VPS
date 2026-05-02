@@ -37,3 +37,5 @@
 {"name":"reject metric '-60.125e+'","kind":"metric","input":"-60.125e+","expected":null}
 {"name":"reject metric '21.5%'","kind":"metric","input":"21.5%","expected":null}
 {"name":"reject metric '-47oops'","kind":"metric","input":"-47oops","expected":null}
+{"name":"reject metric '114.5/s'","kind":"metric","input":"114.5/s","expected":null}
+{"name":"reject metric '-23e'","kind":"metric","input":"-23e","expected":null}
