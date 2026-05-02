@@ -43,3 +43,5 @@
 {"name":"parse metric '65.5e2'","kind":"metric","input":"65.5e2","expected":6550.0}
 {"name":"reject metric '-10.125e+'","kind":"metric","input":"-10.125e+","expected":null}
 {"name":"parse metric '-65e2'","kind":"metric","input":"-65e2","expected":-6500.0}
+{"name":"reject metric '26.125,000'","kind":"metric","input":"26.125,000","expected":null}
+{"name":"reject metric '65.5oops'","kind":"metric","input":"65.5oops","expected":null}
