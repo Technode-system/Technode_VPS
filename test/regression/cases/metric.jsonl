@@ -59,3 +59,5 @@
 {"name":"reject metric '-18.125,000'","kind":"metric","input":"-18.125,000","expected":null}
 {"name":"reject metric '-46%'","kind":"metric","input":"-46%","expected":null}
 {"name":"reject metric '-3.5e+'","kind":"metric","input":"-3.5e+","expected":null}
+{"name":"parse metric '31.125'","kind":"metric","input":"31.125","expected":31.125}
+{"name":"reject metric '-34.5%'","kind":"metric","input":"-34.5%","expected":null}
