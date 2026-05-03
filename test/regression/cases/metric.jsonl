@@ -57,3 +57,5 @@
 {"name":"reject metric '84.5L'","kind":"metric","input":"84.5L","expected":null}
 {"name":"reject metric '-41,000'","kind":"metric","input":"-41,000","expected":null}
 {"name":"reject metric '-18.125,000'","kind":"metric","input":"-18.125,000","expected":null}
+{"name":"reject metric '-46%'","kind":"metric","input":"-46%","expected":null}
+{"name":"reject metric '-3.5e+'","kind":"metric","input":"-3.5e+","expected":null}
