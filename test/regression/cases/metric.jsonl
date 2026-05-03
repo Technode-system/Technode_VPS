@@ -69,3 +69,5 @@
 {"name":"parse metric ' 24.5 '","kind":"metric","input":" 24.5 ","expected":24.5}
 {"name":"parse metric '-6.125e2'","kind":"metric","input":"-6.125e2","expected":-612.5}
 {"name":"reject metric '29.125,000'","kind":"metric","input":"29.125,000","expected":null}
+{"name":"reject metric '8.5oops'","kind":"metric","input":"8.5oops","expected":null}
+{"name":"reject metric '25.5oops'","kind":"metric","input":"25.5oops","expected":null}
