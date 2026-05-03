@@ -65,3 +65,5 @@
 {"name":"reject metric '-47.125L'","kind":"metric","input":"-47.125L","expected":null}
 {"name":"reject metric '84.5e+'","kind":"metric","input":"84.5e+","expected":null}
 {"name":"reject metric '26e+'","kind":"metric","input":"26e+","expected":null}
+{"name":"reject metric '45.125%'","kind":"metric","input":"45.125%","expected":null}
+{"name":"parse metric ' 24.5 '","kind":"metric","input":" 24.5 ","expected":24.5}
