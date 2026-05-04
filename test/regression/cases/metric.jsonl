@@ -71,3 +71,5 @@
 {"name":"reject metric '29.125,000'","kind":"metric","input":"29.125,000","expected":null}
 {"name":"reject metric '8.5oops'","kind":"metric","input":"8.5oops","expected":null}
 {"name":"reject metric '25.5oops'","kind":"metric","input":"25.5oops","expected":null}
+{"name":"reject metric '31,000'","kind":"metric","input":"31,000","expected":null}
+{"name":"reject metric '-65.125L'","kind":"metric","input":"-65.125L","expected":null}
