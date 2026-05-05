@@ -91,3 +91,5 @@
 {"name":"reject metric '-35.5L'","kind":"metric","input":"-35.5L","expected":null}
 {"name":"reject metric '6e'","kind":"metric","input":"6e","expected":null}
 {"name":"reject metric '-5%'","kind":"metric","input":"-5%","expected":null}
+{"name":"reject metric '80.5e'","kind":"metric","input":"80.5e","expected":null}
+{"name":"reject metric '49.125e+'","kind":"metric","input":"49.125e+","expected":null}
