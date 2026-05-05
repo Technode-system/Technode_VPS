@@ -81,3 +81,5 @@
 {"name":"reject metric '15.125e+'","kind":"metric","input":"15.125e+","expected":null}
 {"name":"reject metric '82.125%'","kind":"metric","input":"82.125%","expected":null}
 {"name":"reject metric '-31.125oops'","kind":"metric","input":"-31.125oops","expected":null}
+{"name":"reject metric '93.125/s'","kind":"metric","input":"93.125/s","expected":null}
+{"name":"parse metric ' 7.125 '","kind":"metric","input":" 7.125 ","expected":7.125}
