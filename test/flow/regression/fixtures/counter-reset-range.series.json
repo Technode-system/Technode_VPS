@@ -1,0 +1,1295 @@
+{
+  "schemaVersion": 1,
+  "profile": "counter-reset-range",
+  "purpose": "Current consumption contract uses counter range across a reset.",
+  "family": "series",
+  "rows": [
+    {
+      "timestamp": "2026-06-14T12:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1000,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2000,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T12:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1002,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2003,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T13:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1004,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2006,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T13:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1006,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2009,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T14:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1008,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2012,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T14:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1010,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2015,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T15:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1012,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2018,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T15:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1014,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2021,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T16:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1016,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2024,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T16:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1018,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2027,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T17:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1020,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2030,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T17:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1022,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2033,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T18:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1024,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2036,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T18:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1026,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2039,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T19:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1028,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2042,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T19:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1030,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2045,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T20:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1032,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2048,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T20:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1034,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2051,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T21:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1036,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2054,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T21:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1038,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2057,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T22:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1040,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2060,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T22:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1042,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2063,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T23:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1044,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2066,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T23:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1046,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2069,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 0,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 0,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T00:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 2,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 3,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T01:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 4,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 6,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T01:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 6,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 9,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T02:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 8,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 12,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T02:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 10,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 15,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T03:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 12,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 18,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T03:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 14,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 21,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T04:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 16,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 24,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T04:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 18,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 27,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T05:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 20,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 30,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T05:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 22,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 33,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 24,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 36,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T06:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 26,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 39,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T07:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 28,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 42,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T07:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 30,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 45,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T08:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 32,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 48,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T08:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 34,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 51,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T09:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 36,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 54,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T09:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 38,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 57,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 40,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 60,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 42,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 63,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T11:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 44,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 66,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T11:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 46,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 69,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T12:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 48,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 72,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T12:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 50,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 75,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T13:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 52,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 78,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T13:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 54,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 81,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T14:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 56,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 84,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T14:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 58,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 87,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T15:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 60,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 90,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T15:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 62,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 93,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T16:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 64,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 96,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T16:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 66,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 99,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T17:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 68,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 102,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T17:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 70,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 105,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T18:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 72,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 108,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T18:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 74,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 111,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T19:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 76,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 114,
+          "name": "Meter 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T19:15:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 78,
+          "name": "Meter 1"
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 117,
+          "name": "Meter 2"
+        }
+      }
+    }
+  ],
+  "options": {},
+  "expected": {
+    "totalizeDelta": 3115,
+    "averageFlowRate": 5.9296875,
+    "points": [
+      {
+        "timestamp": "2026-06-14T12:00:00.000Z",
+        "flowRate": 1.5,
+        "totalize": 3000
+      },
+      {
+        "timestamp": "2026-06-14T12:15:00.000Z",
+        "flowRate": 3.0,
+        "totalize": 3005
+      },
+      {
+        "timestamp": "2026-06-14T13:00:00.000Z",
+        "flowRate": 4.5,
+        "totalize": 3010
+      },
+      {
+        "timestamp": "2026-06-14T13:15:00.000Z",
+        "flowRate": 6.0,
+        "totalize": 3015
+      },
+      {
+        "timestamp": "2026-06-14T14:00:00.000Z",
+        "flowRate": 7.5,
+        "totalize": 3020
+      },
+      {
+        "timestamp": "2026-06-14T14:15:00.000Z",
+        "flowRate": 9.0,
+        "totalize": 3025
+      },
+      {
+        "timestamp": "2026-06-14T15:00:00.000Z",
+        "flowRate": 10.5,
+        "totalize": 3030
+      },
+      {
+        "timestamp": "2026-06-14T15:15:00.000Z",
+        "flowRate": 1.5,
+        "totalize": 3035
+      },
+      {
+        "timestamp": "2026-06-14T16:00:00.000Z",
+        "flowRate": 3.0,
+        "totalize": 3040
+      },
+      {
+        "timestamp": "2026-06-14T16:15:00.000Z",
+        "flowRate": 4.5,
+        "totalize": 3045
+      },
+      {
+        "timestamp": "2026-06-14T17:00:00.000Z",
+        "flowRate": 6.0,
+        "totalize": 3050
+      },
+      {
+        "timestamp": "2026-06-14T17:15:00.000Z",
+        "flowRate": 7.5,
+        "totalize": 3055
+      },
+      {
+        "timestamp": "2026-06-14T18:00:00.000Z",
+        "flowRate": 9.0,
+        "totalize": 3060
+      },
+      {
+        "timestamp": "2026-06-14T18:15:00.000Z",
+        "flowRate": 10.5,
+        "totalize": 3065
+      },
+      {
+        "timestamp": "2026-06-14T19:00:00.000Z",
+        "flowRate": 1.5,
+        "totalize": 3070
+      },
+      {
+        "timestamp": "2026-06-14T19:15:00.000Z",
+        "flowRate": 3.0,
+        "totalize": 3075
+      },
+      {
+        "timestamp": "2026-06-14T20:00:00.000Z",
+        "flowRate": 4.5,
+        "totalize": 3080
+      },
+      {
+        "timestamp": "2026-06-14T20:15:00.000Z",
+        "flowRate": 6.0,
+        "totalize": 3085
+      },
+      {
+        "timestamp": "2026-06-14T21:00:00.000Z",
+        "flowRate": 7.5,
+        "totalize": 3090
+      },
+      {
+        "timestamp": "2026-06-14T21:15:00.000Z",
+        "flowRate": 9.0,
+        "totalize": 3095
+      },
+      {
+        "timestamp": "2026-06-14T22:00:00.000Z",
+        "flowRate": 10.5,
+        "totalize": 3100
+      },
+      {
+        "timestamp": "2026-06-14T22:15:00.000Z",
+        "flowRate": 1.5,
+        "totalize": 3105
+      },
+      {
+        "timestamp": "2026-06-14T23:00:00.000Z",
+        "flowRate": 3.0,
+        "totalize": 3110
+      },
+      {
+        "timestamp": "2026-06-14T23:15:00.000Z",
+        "flowRate": 4.5,
+        "totalize": 3115
+      },
+      {
+        "timestamp": "2026-06-15T00:00:00.000Z",
+        "flowRate": 6.0,
+        "totalize": 0
+      },
+      {
+        "timestamp": "2026-06-15T00:15:00.000Z",
+        "flowRate": 7.5,
+        "totalize": 5
+      },
+      {
+        "timestamp": "2026-06-15T01:00:00.000Z",
+        "flowRate": 9.0,
+        "totalize": 10
+      },
+      {
+        "timestamp": "2026-06-15T01:15:00.000Z",
+        "flowRate": 10.5,
+        "totalize": 15
+      },
+      {
+        "timestamp": "2026-06-15T02:00:00.000Z",
+        "flowRate": 1.5,
+        "totalize": 20
+      },
+      {
+        "timestamp": "2026-06-15T02:15:00.000Z",
+        "flowRate": 3.0,
+        "totalize": 25
+      },
+      {
+        "timestamp": "2026-06-15T03:00:00.000Z",
+        "flowRate": 4.5,
+        "totalize": 30
+      },
+      {
+        "timestamp": "2026-06-15T03:15:00.000Z",
+        "flowRate": 6.0,
+        "totalize": 35
+      },
+      {
+        "timestamp": "2026-06-15T04:00:00.000Z",
+        "flowRate": 7.5,
+        "totalize": 40
+      },
+      {
+        "timestamp": "2026-06-15T04:15:00.000Z",
+        "flowRate": 9.0,
+        "totalize": 45
+      },
+      {
+        "timestamp": "2026-06-15T05:00:00.000Z",
+        "flowRate": 10.5,
+        "totalize": 50
+      },
+      {
+        "timestamp": "2026-06-15T05:15:00.000Z",
+        "flowRate": 1.5,
+        "totalize": 55
+      },
+      {
+        "timestamp": "2026-06-15T06:00:00.000Z",
+        "flowRate": 3.0,
+        "totalize": 60
+      },
+      {
+        "timestamp": "2026-06-15T06:15:00.000Z",
+        "flowRate": 4.5,
+        "totalize": 65
+      },
+      {
+        "timestamp": "2026-06-15T07:00:00.000Z",
+        "flowRate": 6.0,
+        "totalize": 70
+      },
+      {
+        "timestamp": "2026-06-15T07:15:00.000Z",
+        "flowRate": 7.5,
+        "totalize": 75
+      },
+      {
+        "timestamp": "2026-06-15T08:00:00.000Z",
+        "flowRate": 9.0,
+        "totalize": 80
+      },
+      {
+        "timestamp": "2026-06-15T08:15:00.000Z",
+        "flowRate": 10.5,
+        "totalize": 85
+      },
+      {
+        "timestamp": "2026-06-15T09:00:00.000Z",
+        "flowRate": 1.5,
+        "totalize": 90
+      },
+      {
+        "timestamp": "2026-06-15T09:15:00.000Z",
+        "flowRate": 3.0,
+        "totalize": 95
+      },
+      {
+        "timestamp": "2026-06-15T10:00:00.000Z",
+        "flowRate": 4.5,
+        "totalize": 100
+      },
+      {
+        "timestamp": "2026-06-15T10:15:00.000Z",
+        "flowRate": 6.0,
+        "totalize": 105
+      },
+      {
+        "timestamp": "2026-06-15T11:00:00.000Z",
+        "flowRate": 7.5,
+        "totalize": 110
+      },
+      {
+        "timestamp": "2026-06-15T11:15:00.000Z",
+        "flowRate": 9.0,
+        "totalize": 115
+      },
+      {
+        "timestamp": "2026-06-15T12:00:00.000Z",
+        "flowRate": 10.5,
+        "totalize": 120
+      },
+      {
+        "timestamp": "2026-06-15T12:15:00.000Z",
+        "flowRate": 1.5,
+        "totalize": 125
+      },
+      {
+        "timestamp": "2026-06-15T13:00:00.000Z",
+        "flowRate": 3.0,
+        "totalize": 130
+      },
+      {
+        "timestamp": "2026-06-15T13:15:00.000Z",
+        "flowRate": 4.5,
+        "totalize": 135
+      },
+      {
+        "timestamp": "2026-06-15T14:00:00.000Z",
+        "flowRate": 6.0,
+        "totalize": 140
+      },
+      {
+        "timestamp": "2026-06-15T14:15:00.000Z",
+        "flowRate": 7.5,
+        "totalize": 145
+      },
+      {
+        "timestamp": "2026-06-15T15:00:00.000Z",
+        "flowRate": 9.0,
+        "totalize": 150
+      },
+      {
+        "timestamp": "2026-06-15T15:15:00.000Z",
+        "flowRate": 10.5,
+        "totalize": 155
+      },
+      {
+        "timestamp": "2026-06-15T16:00:00.000Z",
+        "flowRate": 1.5,
+        "totalize": 160
+      },
+      {
+        "timestamp": "2026-06-15T16:15:00.000Z",
+        "flowRate": 3.0,
+        "totalize": 165
+      },
+      {
+        "timestamp": "2026-06-15T17:00:00.000Z",
+        "flowRate": 4.5,
+        "totalize": 170
+      },
+      {
+        "timestamp": "2026-06-15T17:15:00.000Z",
+        "flowRate": 6.0,
+        "totalize": 175
+      },
+      {
+        "timestamp": "2026-06-15T18:00:00.000Z",
+        "flowRate": 7.5,
+        "totalize": 180
+      },
+      {
+        "timestamp": "2026-06-15T18:15:00.000Z",
+        "flowRate": 9.0,
+        "totalize": 185
+      },
+      {
+        "timestamp": "2026-06-15T19:00:00.000Z",
+        "flowRate": 10.5,
+        "totalize": 190
+      },
+      {
+        "timestamp": "2026-06-15T19:15:00.000Z",
+        "flowRate": 1.5,
+        "totalize": 195
+      }
+    ]
+  }
+}
