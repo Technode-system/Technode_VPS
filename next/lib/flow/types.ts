@@ -1,8 +1,11 @@
-export type FlowDataMetrics = {
-  "Flow Rate"?: number
-  "Totalize"?: number
+export type FlowMeterMetrics = {
+  name?: string
+  "Flow Rate"?: number | null
+  "Totalize"?: number | null
   [key: string]: unknown
 }
+
+export type FlowMetersPayload = Record<string, FlowMeterMetrics>
 
 export type FlowDataPayload = {
   ID?: string
@@ -10,7 +13,7 @@ export type FlowDataPayload = {
   Status?: string
   Signal?: number
   Location?: string
-  data?: FlowDataMetrics
+  data?: FlowMeterMetrics | FlowMetersPayload
   TS?: string
   DT?: string
 }
@@ -40,9 +43,7 @@ export type ParsedFlowDataPayload = {
   status: "online" | "offline" | null
   signal: number | null
   location: string | null
-  flowRate: number | null
-  totalize: number | null
-  metrics: FlowDataMetrics
+  meters: FlowMetersPayload
   timestamp: Date
   raw: FlowDataPayload
 }
