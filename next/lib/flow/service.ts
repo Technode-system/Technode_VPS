@@ -4,6 +4,7 @@ import {
   evaluateFlowAlertRulesForConnectionEvent,
   evaluateFlowAlertRulesForDataEvent,
 } from "@/lib/flow-alerts/engine"
+import { normalizeIncomingFlowMeters } from "@/lib/flow/metrics"
 import { prisma } from "@/lib/prisma"
 import type {
   FlowConnectionPayload,
@@ -75,21 +76,6 @@ function strictLocation(raw: Record<string, unknown>) {
   return typeof value === "string" ? value.trim() || null : null
 }
 
-function parseFiniteNumber(value: unknown) {
-  if (typeof value === "number" && Number.isFinite(value)) {
-    return value
-  }
-
-  if (typeof value === "string") {
-    const parsed = Number.parseFloat(value)
-    if (Number.isFinite(parsed)) {
-      return parsed
-    }
-  }
-
-  return null
-}
-
 export function parseFlowTopicUnitId(topic: string) {
   const trimmed = topic.replace(/^\/+/, "")
   const [unitId] = trimmed.split("/")
@@ -111,13 +97,7 @@ export function isLikelyFlowDataPayload(raw: unknown) {
     return false
   }
 
-  if (!isPlainObject(raw.data)) {
-    return false
-  }
-
-  const flowRate = parseFiniteNumber(raw.data["Flow Rate"])
-  const totalize = parseFiniteNumber(raw.data.Totalize)
-  return flowRate != null || totalize != null
+  return Object.keys(normalizeIncomingFlowMeters(raw.data)).length > 0
 }
 
 export function parseFlowConnectionPayload(raw: unknown): ParsedFlowConnectionPayload {
@@ -173,10 +153,8 @@ export function parseFlowDataPayload(raw: unknown): ParsedFlowDataPayload {
     throw new Error("Flow data payload must include data object")
   }
 
-  const flowRate = parseFiniteNumber(payload.data["Flow Rate"])
-  const totalize = parseFiniteNumber(payload.data.Totalize)
-
-  if (flowRate == null && totalize == null) {
+  const meters = normalizeIncomingFlowMeters(payload.data)
+  if (Object.keys(meters).length === 0) {
     throw new Error("Flow data payload must include Flow Rate or Totalize")
   }
 
@@ -190,22 +168,14 @@ export function parseFlowDataPayload(raw: unknown): ParsedFlowDataPayload {
         ? payload.Signal
         : null,
     location: strictLocation(typed),
-    flowRate,
-    totalize,
-    metrics: payload.data,
+    meters,
     timestamp: resolvePayloadTimestamp(payload),
     raw: payload,
   }
 }
 
 function flowDataToMeterPayload(payload: ParsedFlowDataPayload) {
-  return {
-    flow: {
-      name: "Flow Meter",
-      "Flow Rate": payload.flowRate,
-      Totalize: payload.totalize,
-    },
-  }
+  return payload.meters
 }
 
 export async function ingestFlowPayload({
@@ -257,7 +227,7 @@ export async function ingestFlowPayload({
     await evaluateFlowAlertRulesForDataEvent({
       unitDbId: unit.id,
       unitId: payload.id,
-      metrics: payload.metrics,
+      meters: payload.meters,
       status: payload.status,
       timestamp: payload.timestamp,
     })
