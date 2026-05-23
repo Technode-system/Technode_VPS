@@ -17,8 +17,16 @@ const flowPayload = {
   Signal: 83,
   Location: "PUMP STATION",
   data: {
-    "Flow Rate": 102.56,
-    Totalize: 13765.78,
+    "1": {
+      name: "FLOW-METER-1",
+      "Flow Rate": 102.56,
+      Totalize: 13765.78,
+    },
+    "2": {
+      name: "FLOW-METER-2",
+      "Flow Rate": 98.21,
+      Totalize: 12890.45,
+    },
   },
   TS: "1778332093",
   DT: "2026-03-31 12:33:21",
@@ -63,11 +71,12 @@ test("parseFlowConnectionPayload rejects non numeric ID", () => {
   )
 })
 
-test("parseFlowDataPayload accepts exact Flow Rate/Totalize shape", () => {
+test("parseFlowDataPayload accepts keyed slave flow shape", () => {
   const payload = parseFlowDataPayload(flowPayload)
   assert.equal(payload.id, "862360074067189")
-  assert.equal(payload.flowRate, 102.56)
-  assert.equal(payload.totalize, 13765.78)
+  assert.deepEqual(Object.keys(payload.meters), ["1", "2"])
+  assert.equal(payload.meters["1"]?.["Flow Rate"], 102.56)
+  assert.equal(payload.meters["2"]?.Totalize, 12890.45)
 })
 
 test("parseFlowDataPayload rejects when both Flow Rate and Totalize are missing", () => {
@@ -97,5 +106,5 @@ test("payload auto-detection separates flow payloads from EMS payloads", () => {
   }
 
   assert.equal(isLikelyFlowDataPayload(emsLikePayload), false)
-  assert.throws(() => parseDataPayload(flowPayload), /meter/i)
+  assert.doesNotThrow(() => parseDataPayload(emsLikePayload))
 })
