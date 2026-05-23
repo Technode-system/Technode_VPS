@@ -6,14 +6,10 @@ import {
   formatFlowSeverity,
 } from "@/lib/flow-alerts/types"
 import { listEnabledFlowRecipientEmails } from "@/lib/flow-alerts/store"
+import { getFlowMetricValue } from "@/lib/flow/metrics"
 import { sendSmtpMail } from "@/lib/alerts/smtp"
 import { prisma } from "@/lib/prisma"
-
-type FlowMetrics = {
-  "Flow Rate"?: number | null
-  "Totalize"?: number | null
-  [key: string]: unknown
-}
+import type { FlowMeterMetrics, FlowMetersPayload } from "@/lib/flow/types"
 
 function asJson(value: unknown) {
   return value as Prisma.InputJsonValue
@@ -21,40 +17,6 @@ function asJson(value: unknown) {
 
 function normalized(value: string | null | undefined) {
   return (value ?? "").trim().toLowerCase()
-}
-
-function metricValueFromMetrics(metrics: FlowMetrics, fieldKey: string) {
-  const exact = metrics[fieldKey]
-  if (typeof exact === "number" && Number.isFinite(exact)) {
-    return exact
-  }
-
-  if (typeof exact === "string") {
-    const parsed = Number.parseFloat(exact)
-    if (Number.isFinite(parsed)) {
-      return parsed
-    }
-  }
-
-  const wanted = normalized(fieldKey)
-  for (const [key, value] of Object.entries(metrics)) {
-    if (normalized(key) !== wanted) {
-      continue
-    }
-
-    if (typeof value === "number" && Number.isFinite(value)) {
-      return value
-    }
-
-    if (typeof value === "string") {
-      const parsed = Number.parseFloat(value)
-      if (Number.isFinite(parsed)) {
-        return parsed
-      }
-    }
-  }
-
-  return null
 }
 
 function matchesDirection(value: number, direction: AlertDirection, threshold: number) {
@@ -348,12 +310,12 @@ async function closeMetricFlowAlert({
 export async function evaluateMetricFlowAlertsForPayload({
   customerId,
   unitId,
-  metrics,
+  meters,
   timestamp,
 }: {
   customerId: number
   unitId: string
-  metrics: FlowMetrics
+  meters: FlowMetersPayload
   timestamp: Date
 }) {
   const rules = await prisma.flowAlertRule.findMany({
@@ -365,8 +327,7 @@ export async function evaluateMetricFlowAlertsForPayload({
     },
   })
 
-  const meterPayloads: Record<string, FlowMetrics> = { flow: metrics }
-  const availableMeterKeys = Object.keys(meterPayloads)
+  const availableMeterKeys = Object.keys(meters)
 
   for (const rule of rules) {
     const fieldKey = rule.field_key
@@ -384,7 +345,7 @@ export async function evaluateMetricFlowAlertsForPayload({
     )
 
     for (const meterKey of candidateMeterKeys) {
-      const payload = meterPayloads[meterKey]
+      const payload = meters[meterKey]
       if (!payload) {
         await closeMetricFlowAlert({
           ruleId: rule.id,
@@ -396,7 +357,7 @@ export async function evaluateMetricFlowAlertsForPayload({
         continue
       }
 
-      const value = metricValueFromMetrics(payload, fieldKey)
+      const value = getFlowMetricValue(payload, fieldKey)
       if (value == null) {
         await closeMetricFlowAlert({
           ruleId: rule.id,
@@ -563,13 +524,13 @@ export async function evaluateOfflineFlowAlertsForUnit({
 export async function evaluateFlowAlertRulesForDataEvent({
   unitDbId,
   unitId,
-  metrics,
+  meters,
   status,
   timestamp,
 }: {
   unitDbId: bigint
   unitId: string
-  metrics: FlowMetrics
+  meters: FlowMetersPayload
   status: "online" | "offline" | null
   timestamp: Date
 }) {
@@ -585,7 +546,7 @@ export async function evaluateFlowAlertRulesForDataEvent({
   await evaluateMetricFlowAlertsForPayload({
     customerId: unit.customer_id,
     unitId,
-    metrics,
+    meters,
     timestamp,
   })
 
