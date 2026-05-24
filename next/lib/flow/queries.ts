@@ -1,19 +1,20 @@
 import { Prisma } from "@prisma/client"
 
+import {
+  buildFlowConsumptionBuckets,
+  buildFlowConsumptionSeries,
+  getFlowMetricValue,
+  parseFlowMetricNumber,
+  readStoredFlowMeters,
+} from "@/lib/flow/metrics"
 import { prisma } from "@/lib/prisma"
 
 function asNumber(value: { toString(): string } | null | undefined) {
   return value ? Number(value.toString()) : null
 }
 
-type JsonObject = Record<string, unknown>
-
-function isPlainObject(value: unknown): value is JsonObject {
+function isPlainObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value)
-}
-
-function finiteMetric(value: unknown) {
-  return typeof value === "number" && Number.isFinite(value) ? value : null
 }
 
 type MetricValue = {
@@ -34,31 +35,20 @@ function meterEntriesFromPayload(
   raw: unknown,
   labelMap?: Map<string, string | null>
 ): MeterEntry[] {
-  if (!isPlainObject(raw)) {
-    return []
-  }
-
-  return Object.entries(raw)
-    .filter(([, value]) => isPlainObject(value))
+  return Object.entries(readStoredFlowMeters(raw))
     .map(([meterKey, meterPayload]) => {
-      const payload = meterPayload as JsonObject
-      const metrics = Object.entries(payload)
+      const metrics = Object.entries(meterPayload)
         .filter(([key]) => key !== "name")
         .map(([key, value], index) => ({
           key,
           label: key,
           order: index,
-          value: finiteMetric(value),
+          value: parseFlowMetricNumber(value),
         }))
-
-      const meterName =
-        typeof payload.name === "string" && payload.name.trim()
-          ? payload.name.trim()
-          : "Flow Meter"
 
       return {
         meterKey,
-        name: meterName,
+        name: meterPayload.name?.trim() || "Flow Meter",
         label: labelMap?.get(meterKey) ?? null,
         metrics,
       }
@@ -152,19 +142,15 @@ function findMeter(meters: MeterEntry[], meterKey: string) {
   return meters.find((meter) => meter.meterKey === meterKey) ?? null
 }
 
-function parseFlowDataFromRawPayload(payload: Prisma.JsonValue) {
-  if (!isPlainObject(payload)) {
-    return { flowRate: null, totalize: null }
-  }
-
-  const data = payload.data
-  if (!isPlainObject(data)) {
+function parseFlowDataFromStoredPayload(payload: Prisma.JsonValue, meterKey: string) {
+  const meter = readStoredFlowMeters(payload)[meterKey]
+  if (!meter) {
     return { flowRate: null, totalize: null }
   }
 
   return {
-    flowRate: finiteMetric(data["Flow Rate"]),
-    totalize: finiteMetric(data.Totalize),
+    flowRate: getFlowMetricValue(meter, "Flow Rate"),
+    totalize: getFlowMetricValue(meter, "Totalize"),
   }
 }
 
@@ -331,6 +317,7 @@ export async function getCustomerFlowUnits(customerId: number) {
       deviceType: unit.device_type,
       lastSeenAt: unit.last_seen_at?.toISOString() ?? null,
       meterCount: latestMeters.length,
+      latestMeters,
     }
   })
 }
@@ -618,10 +605,12 @@ function getRangeStart(range: "24h" | "7d" | "30d") {
 export async function getCustomerFlowSummary({
   customerId,
   unitId,
+  meterKey,
   range,
 }: {
   customerId: number
   unitId: string
+  meterKey: string
   range: "24h" | "7d" | "30d"
 }) {
   const unit = await getCustomerUnitForLogs({ customerId, unitId })
@@ -640,118 +629,76 @@ export async function getCustomerFlowSummary({
     orderBy: [{ device_timestamp: "asc" }, { created_at: "asc" }],
     select: {
       device_timestamp: true,
-      raw_payload: true,
+      data_payload: true,
     },
   })
 
-  const points = logs.map((log) => {
-    const parsed = parseFlowDataFromRawPayload(log.raw_payload)
-    return {
-      timestamp: log.device_timestamp.toISOString(),
-      flowRate: parsed.flowRate,
-      totalize: parsed.totalize,
-    }
-  })
-
-  const totalizes = points
-    .map((point) => point.totalize)
-    .filter((value): value is number => value != null)
-
-  const flowRates = points
-    .map((point) => point.flowRate)
-    .filter((value): value is number => value != null)
-
-  const totalizeDelta =
-    totalizes.length > 1
-      ? Math.max(Math.max(...totalizes) - Math.min(...totalizes), 0)
-      : 0
-
-  const averageFlowRate =
-    flowRates.length > 0
-      ? flowRates.reduce((sum, value) => sum + value, 0) / flowRates.length
-      : null
-
-  return {
-    totalizeDelta,
-    averageFlowRate,
-    points,
-  }
+  return buildFlowConsumptionSeries(
+    logs.map((log) => ({
+      timestamp: log.device_timestamp,
+      payload: log.data_payload,
+    })),
+    { meterKey }
+  )
 }
 
 export async function getCustomerFlowDashboardData({
   customerId,
   unitId,
+  meterKey,
+  range,
 }: {
   customerId: number
   unitId: string
+  meterKey: string
+  range: "24h" | "7d" | "30d"
 }) {
   const unit = await getCustomerUnitForLogs({ customerId, unitId })
   if (!unit) {
     return null
   }
 
-  const weekStart = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
   const logs = await prisma.flowLog.findMany({
     where: {
       flow_unit_id: unit.id,
       message_type: "data",
       device_timestamp: {
-        gte: weekStart,
+        gte: getRangeStart(range),
       },
     },
     orderBy: [{ device_timestamp: "asc" }, { created_at: "asc" }],
     select: {
       device_timestamp: true,
-      raw_payload: true,
-      status_value: true,
+      data_payload: true,
     },
   })
 
-  const dayMap = new Map<string, number[]>()
-  let minTotalize: number | null = null
-  let maxTotalize: number | null = null
-
-  for (const log of logs) {
-    const parsed = parseFlowDataFromRawPayload(log.raw_payload)
-    const dayKey = log.device_timestamp.toISOString().slice(0, 10)
-    if (!dayMap.has(dayKey)) {
-      dayMap.set(dayKey, [])
-    }
-
-    if (parsed.totalize != null) {
-      dayMap.get(dayKey)?.push(parsed.totalize)
-      minTotalize = minTotalize == null ? parsed.totalize : Math.min(minTotalize, parsed.totalize)
-      maxTotalize = maxTotalize == null ? parsed.totalize : Math.max(maxTotalize, parsed.totalize)
-    }
-  }
-
-  const daily = Array.from(dayMap.entries())
-    .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([date, values]) => ({
-      date,
-      consumption:
-        values.length > 1 ? Math.max(Math.max(...values) - Math.min(...values), 0) : 0,
-    }))
-
-  const weekConsumption =
-    minTotalize != null && maxTotalize != null ? Math.max(maxTotalize - minTotalize, 0) : 0
-
-  const todayKey = new Date().toISOString().slice(0, 10)
-  const todayConsumption = daily.find((row) => row.date === todayKey)?.consumption ?? 0
+  const rows = logs.map((log) => ({
+    timestamp: log.device_timestamp,
+    payload: log.data_payload,
+  }))
+  const summary = buildFlowConsumptionSeries(rows, { meterKey })
+  const daily = buildFlowConsumptionBuckets(rows, { meterKey, range })
+  const currentBucketConsumption = daily[daily.length - 1]?.consumption ?? 0
 
   return {
     daily,
-    weekConsumption,
-    todayConsumption,
+    weekConsumption: summary.totalizeDelta,
+    todayConsumption: currentBucketConsumption,
+    periodConsumption: summary.totalizeDelta,
+    currentBucketConsumption,
+    range,
   }
 }
 
 export async function getCustomerFlowCurrentHourlyStats({
   customerId,
   unitId,
+  meterKey,
 }: {
   customerId: number
   unitId: string
+  meterKey: string
 }) {
   const unit = await getCustomerUnitForLogs({ customerId, unitId })
   if (!unit) {
@@ -769,7 +716,7 @@ export async function getCustomerFlowCurrentHourlyStats({
       device_timestamp: { gte: startAt },
     },
     orderBy: [{ device_timestamp: "asc" }, { created_at: "asc" }],
-    select: { device_timestamp: true, raw_payload: true },
+    select: { device_timestamp: true, data_payload: true },
   })
 
   const slots = Array.from({ length: 24 }, (_, index) => {
@@ -785,7 +732,7 @@ export async function getCustomerFlowCurrentHourlyStats({
 
   const slotMap = new Map(slots.map((slot) => [slot.key, slot]))
   for (const log of logs) {
-    const parsed = parseFlowDataFromRawPayload(log.raw_payload)
+    const parsed = parseFlowDataFromStoredPayload(log.data_payload, meterKey)
     if (parsed.flowRate == null) {
       continue
     }
@@ -811,11 +758,13 @@ export async function getCustomerFlowCurrentHourlyStats({
 export async function getCustomerFlowVoltageHourlyStats({
   customerId,
   unitId,
+  meterKey,
 }: {
   customerId: number
   unitId: string
+  meterKey: string
 }) {
-  const hourly = await getCustomerFlowCurrentHourlyStats({ customerId, unitId })
+  const hourly = await getCustomerFlowCurrentHourlyStats({ customerId, unitId, meterKey })
   if (!hourly) {
     return null
   }
@@ -834,9 +783,11 @@ export async function getCustomerFlowVoltageHourlyStats({
 export async function getCustomerFlowEnergyAnalytics({
   customerId,
   unitId,
+  meterKey,
 }: {
   customerId: number
   unitId: string
+  meterKey: string
 }) {
   const unit = await getCustomerUnitForLogs({ customerId, unitId })
   if (!unit) {
@@ -852,7 +803,7 @@ export async function getCustomerFlowEnergyAnalytics({
       device_timestamp: { gte: startAt },
     },
     orderBy: [{ device_timestamp: "asc" }, { created_at: "asc" }],
-    select: { device_timestamp: true, raw_payload: true },
+    select: { device_timestamp: true, data_payload: true },
   })
 
   const cumulative: Array<{ timestamp: string; label: string; kwh: number }> = []
@@ -860,7 +811,7 @@ export async function getCustomerFlowEnergyAnalytics({
   let baseline: number | null = null
 
   for (const log of logs) {
-    const parsed = parseFlowDataFromRawPayload(log.raw_payload)
+    const parsed = parseFlowDataFromStoredPayload(log.data_payload, meterKey)
     if (parsed.totalize == null) {
       continue
     }
