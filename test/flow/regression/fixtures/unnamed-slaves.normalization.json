@@ -1,0 +1,1443 @@
+{
+  "schemaVersion": 1,
+  "profile": "unnamed-slaves",
+  "purpose": "Missing names do not remove valid keyed meters.",
+  "family": "normalization",
+  "cases": [
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1000
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2000
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1000
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2000
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1002
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2003
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1002
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2003
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1004
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2006
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1004
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2006
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1006
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2009
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1006
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2009
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1008
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2012
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1008
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2012
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1010
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2015
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1010
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2015
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1012
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2018
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1012
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2018
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1014
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2021
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1014
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2021
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1016
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2024
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1016
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2024
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1018
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2027
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1018
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2027
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1020
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2030
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1020
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2030
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1022
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2033
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1022
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2033
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1024
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2036
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1024
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2036
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1026
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2039
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1026
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2039
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1028
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2042
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1028
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2042
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1030
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2045
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1030
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2045
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1032
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2048
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1032
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2048
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1034
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2051
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1034
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2051
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1036
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2054
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1036
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2054
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1038
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2057
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1038
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2057
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1040
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2060
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1040
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2060
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1042
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2063
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1042
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2063
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1044
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2066
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1044
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2066
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1046
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2069
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1046
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2069
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1048
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2072
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1048
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2072
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1050
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2075
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1050
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2075
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1052
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2078
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1052
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2078
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1054
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2081
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1054
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2081
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1056
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2084
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1056
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2084
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1058
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2087
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1058
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2087
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1060
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2090
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1060
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2090
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1062
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2093
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1062
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2093
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1064
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2096
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1064
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2096
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1066
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2099
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1066
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2099
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1068
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2102
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1068
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2102
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1070
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2105
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1070
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2105
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1072
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2108
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1072
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2108
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1074
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2111
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1074
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2111
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1076
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2114
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1076
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2114
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1078
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2117
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1078
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2117
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1080
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2120
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1080
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2120
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1082
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2123
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1082
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2123
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1084
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2126
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1084
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2126
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1086
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2129
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1086
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2129
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1088
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2132
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1088
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2132
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1090
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2135
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1090
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2135
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1092
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2138
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1092
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2138
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1094
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2141
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1094
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2141
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1096
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2144
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1096
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2144
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1098
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2147
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1098
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2147
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1100
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2150
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1100
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2150
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1102
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2153
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1102
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2153
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1104
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2156
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1104
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2156
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1106
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2159
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1106
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2159
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1108
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2162
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1108
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2162
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1110
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2165
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1110
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2165
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1112
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2168
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1112
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2168
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1114
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2171
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1114
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2171
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1116
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2174
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1116
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2174
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1118
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2177
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1118
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2177
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1120
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2180
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1120
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2180
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1122
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2183
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1122
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2183
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1124
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2186
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1124
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2186
+        }
+      }
+    },
+    {
+      "input": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1126
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2189
+        }
+      },
+      "expected": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1126
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2189
+        }
+      }
+    },
+    {
+      "input": null,
+      "expected": {}
+    },
+    {
+      "input": [],
+      "expected": {}
+    },
+    {
+      "input": "offline",
+      "expected": {}
+    },
+    {
+      "input": 42,
+      "expected": {}
+    },
+    {
+      "input": {},
+      "expected": {}
+    },
+    {
+      "input": {
+        "Flow Rate": "bad",
+        "Totalize": null
+      },
+      "expected": {}
+    }
+  ]
+}
