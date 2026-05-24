@@ -25,11 +25,17 @@ export async function GET(
 
   const { unitId } = await params
   const url = new URL(request.url)
+  const meterKey = url.searchParams.get("meterKey")?.trim()
   const range = parseRange(url.searchParams.get("range"))
+
+  if (!meterKey) {
+    return NextResponse.json({ error: "Missing meterKey" }, { status: 400 })
+  }
 
   const summary = await getCustomerFlowSummary({
     customerId: session.customerId,
     unitId,
+    meterKey,
     range,
   })
 
