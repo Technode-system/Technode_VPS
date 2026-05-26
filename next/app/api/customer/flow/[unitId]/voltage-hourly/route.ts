@@ -4,7 +4,7 @@ import { getCustomerSessionFromCookies } from "@/lib/auth"
 import { getCustomerFlowVoltageHourlyStats } from "@/lib/flow/queries"
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ unitId: string }> }
 ) {
   const session = await getCustomerSessionFromCookies()
@@ -14,10 +14,17 @@ export async function GET(
   }
 
   const { unitId } = await params
+  const url = new URL(request.url)
+  const meterKey = url.searchParams.get("meterKey")?.trim()
+
+  if (!meterKey) {
+    return NextResponse.json({ error: "Missing meterKey" }, { status: 400 })
+  }
 
   const hourly = await getCustomerFlowVoltageHourlyStats({
     customerId: session.customerId,
     unitId,
+    meterKey,
   })
 
   if (!hourly) {
