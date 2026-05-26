@@ -1,0 +1,1735 @@
+{
+  "schemaVersion": 1,
+  "profile": "vendor-fields",
+  "purpose": "Unknown fields within a valid meter are preserved.",
+  "family": "monthly",
+  "rows": [
+    {
+      "timestamp": "2026-05-16T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1000,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 0
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2000,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 0
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-16T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1002,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 1
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2003,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 1
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-17T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1004,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 2
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2006,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 2
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-17T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1006,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 3
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2009,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 3
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-18T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1008,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 4
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2012,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 4
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-18T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1010,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 5
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2015,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 5
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-19T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1012,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 6
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2018,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 6
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-19T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1014,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 7
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2021,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 7
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-20T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1016,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 8
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2024,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 8
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-20T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1018,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 9
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2027,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 9
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-21T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1020,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 10
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2030,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 10
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-21T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1022,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 11
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2033,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 11
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-22T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1024,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 12
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2036,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 12
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-22T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1026,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 13
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2039,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 13
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-23T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1028,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 14
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2042,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 14
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-23T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1030,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 15
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2045,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 15
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-24T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1032,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 16
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2048,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 16
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-24T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1034,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 17
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2051,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 17
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-25T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1036,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 18
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2054,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 18
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-25T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1038,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 19
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2057,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 19
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-26T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1040,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 20
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2060,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 20
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-26T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1042,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 21
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2063,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 21
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-27T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1044,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 22
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2066,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 22
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-27T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1046,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 23
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2069,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 23
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-28T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1048,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 24
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2072,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 24
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-28T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1050,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 25
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2075,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 25
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-29T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1052,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 26
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2078,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 26
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-29T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1054,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 27
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2081,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 27
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-30T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1056,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 28
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2084,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 28
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-30T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1058,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 29
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2087,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 29
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-31T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1060,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 30
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2090,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 30
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-31T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1062,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 31
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2093,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 31
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-01T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1064,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 32
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2096,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 32
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-01T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1066,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 33
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2099,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 33
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-02T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1068,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 34
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2102,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 34
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-02T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1070,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 35
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2105,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 35
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-03T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1072,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 36
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2108,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 36
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-03T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1074,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 37
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2111,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 37
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-04T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1076,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 38
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2114,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 38
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-04T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1078,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 39
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2117,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 39
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-05T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1080,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 40
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2120,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 40
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-05T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1082,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 41
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2123,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 41
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-06T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1084,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 42
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2126,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 42
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-06T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1086,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 43
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2129,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 43
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-07T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1088,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 44
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2132,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 44
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-07T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1090,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 45
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2135,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 45
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-08T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1092,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 46
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2138,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 46
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-08T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1094,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 47
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2141,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 47
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-09T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1096,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 48
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2144,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 48
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-09T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1098,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 49
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2147,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 49
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-10T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1100,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 50
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2150,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 50
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-10T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1102,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 51
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2153,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 51
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-11T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1104,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 52
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2156,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 52
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-11T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1106,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 53
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2159,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 53
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-12T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1108,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 54
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2162,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 54
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-12T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1110,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 55
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2165,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 55
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-13T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1112,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 56
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2168,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 56
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-13T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 2,
+          "Totalize": 1114,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 57
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 4,
+          "Totalize": 2171,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 57
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 3,
+          "Totalize": 1116,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 58
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 6,
+          "Totalize": 2174,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 58
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-14T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 4,
+          "Totalize": 1118,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 59
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 8,
+          "Totalize": 2177,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 59
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 5,
+          "Totalize": 1120,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 60
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 10,
+          "Totalize": 2180,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 60
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 6,
+          "Totalize": 1122,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 61
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 12,
+          "Totalize": 2183,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 61
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-16T00:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 7,
+          "Totalize": 1124,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 62
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 14,
+          "Totalize": 2186,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 62
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-16T06:00:00.000Z",
+      "payload": {
+        "slave-1": {
+          "Flow Rate": 1,
+          "Totalize": 1126,
+          "name": "Meter 1",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 63
+          }
+        },
+        "slave-2": {
+          "Flow Rate": 2,
+          "Totalize": 2189,
+          "name": "Meter 2",
+          "firmware": "contract-fixture-1",
+          "diagnostics": {
+            "quality": 99,
+            "sequence": 63
+          }
+        }
+      }
+    }
+  ],
+  "options": {
+    "meterKey": "slave-1",
+    "range": "30d",
+    "now": "2026-06-15T12:15:00.000Z"
+  },
+  "expected": [
+    {
+      "date": "2026-05-17T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-18T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-19T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-20T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-21T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-22T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-23T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-24T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-25T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-26T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-27T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-28T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-29T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-30T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-05-31T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-01T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-02T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-03T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-04T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-05T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-06T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-07T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-08T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-09T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-10T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-11T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-12T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-13T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-14T00:00:00.000Z",
+      "consumption": 2
+    },
+    {
+      "date": "2026-06-15T00:00:00.000Z",
+      "consumption": 2
+    }
+  ]
+}
