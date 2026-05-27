@@ -23,7 +23,7 @@ type UnitResponse = {
   unit: CustomerUnitDetail
 }
 
-const metricFieldOptions = [
+const emsMetricFieldOptions = [
   "VRN",
   "VYN",
   "VBN",
@@ -44,6 +44,8 @@ const metricFieldOptions = [
   "KvAh",
   "KvArh",
 ]
+
+const flowMetricFieldOptions = ["Flow Rate", "Totalize"]
 
 type RuleForm = {
   id: string | null
@@ -66,28 +68,44 @@ const defaultForm: RuleForm = {
   enabled: true,
   meterScope: "all",
   meterKeys: [],
-  fieldKey: "VRN",
+  fieldKey: "Flow Rate",
   direction: "above",
   thresholdValue: "0",
 }
 
-export function AlertSettingsPageClient() {
+export function AlertSettingsPageClient({
+  deviceKind = "ems",
+  fixedUnitId,
+}: {
+  deviceKind?: "ems" | "flow"
+  fixedUnitId?: string
+}) {
+  const metricFieldOptions =
+    deviceKind === "flow" ? flowMetricFieldOptions : emsMetricFieldOptions
+  const defaultFieldKey = metricFieldOptions[0] ?? "Flow Rate"
+  const unitApiBase = deviceKind === "flow" ? "/api/customer/flow" : "/api/customer/ems"
   const [units, setUnits] = useState<CustomerUnitSummary[]>([])
   const [rules, setRules] = useState<AlertRule[]>([])
   const [meterOptions, setMeterOptions] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isRefreshingRules, setIsRefreshingRules] = useState(false)
-  const [form, setForm] = useState<RuleForm>(defaultForm)
+  const [form, setForm] = useState<RuleForm>({
+    ...defaultForm,
+    unitId: fixedUnitId ?? "",
+    fieldKey: defaultFieldKey,
+  })
 
   const fetchUnits = useCallback(async () => {
-    const response = await fetch("/api/customer/ems", { cache: "no-store" })
+    const response = await fetch(unitApiBase, { cache: "no-store" })
     if (!response.ok) {
-      throw new Error("Unable to load EMS units")
+      throw new Error("Unable to load units")
     }
 
     const data = (await response.json()) as UnitsResponse
-    const nextUnits = data.units ?? []
+    const nextUnits = fixedUnitId
+      ? (data.units ?? []).filter((unit) => unit.unitId === fixedUnitId)
+      : data.units ?? []
     setUnits(nextUnits)
 
     if (!form.unitId && nextUnits[0]?.unitId) {
@@ -96,17 +114,25 @@ export function AlertSettingsPageClient() {
         unitId: nextUnits[0]!.unitId,
       }))
     }
-  }, [form.unitId])
+  }, [fixedUnitId, form.unitId, unitApiBase])
 
   const fetchRules = useCallback(async () => {
-    const response = await fetch("/api/customer/alerts/rules", { cache: "no-store" })
+    if (!form.unitId) {
+      setRules([])
+      return
+    }
+
+    const response = await fetch(
+      `${unitApiBase}/${encodeURIComponent(form.unitId)}/alert-rules`,
+      { cache: "no-store" }
+    )
     if (!response.ok) {
       throw new Error("Unable to load alert rules")
     }
 
     const data = (await response.json()) as RulesResponse
     setRules(data.rows ?? [])
-  }, [])
+  }, [form.unitId, unitApiBase])
 
   const fetchMeters = useCallback(async (unitId: string) => {
     if (!unitId) {
@@ -115,7 +141,7 @@ export function AlertSettingsPageClient() {
     }
 
     try {
-      const response = await fetch(`/api/customer/ems/${encodeURIComponent(unitId)}`, {
+      const response = await fetch(`${unitApiBase}/${encodeURIComponent(unitId)}`, {
         cache: "no-store",
       })
 
@@ -142,7 +168,7 @@ export function AlertSettingsPageClient() {
     } catch {
       setMeterOptions([])
     }
-  }, [])
+  }, [unitApiBase])
 
   useEffect(() => {
     let cancelled = false
@@ -150,7 +176,7 @@ export function AlertSettingsPageClient() {
     async function load() {
       setIsLoading(true)
       try {
-        await Promise.all([fetchUnits(), fetchRules()])
+        await fetchUnits()
       } catch {
         if (!cancelled) {
           toast.error("Unable to load alert settings")
@@ -167,11 +193,18 @@ export function AlertSettingsPageClient() {
     return () => {
       cancelled = true
     }
-  }, [fetchRules, fetchUnits])
+  }, [fetchUnits])
 
   useEffect(() => {
+    if (!form.unitId) {
+      setRules([])
+      setMeterOptions([])
+      return
+    }
+
+    void fetchRules()
     void fetchMeters(form.unitId)
-  }, [fetchMeters, form.unitId])
+  }, [fetchMeters, fetchRules, form.unitId])
 
   const submitLabel = useMemo(() => {
     if (isSubmitting) {
@@ -216,8 +249,8 @@ export function AlertSettingsPageClient() {
     setIsSubmitting(true)
     try {
       const route = form.id
-        ? `/api/customer/alerts/rules/${form.id}`
-        : "/api/customer/alerts/rules"
+        ? `${unitApiBase}/${encodeURIComponent(form.unitId)}/alert-rules/${form.id}`
+        : `${unitApiBase}/${encodeURIComponent(form.unitId)}/alert-rules`
       const method = form.id ? "PATCH" : "POST"
 
       const response = await fetch(route, {
@@ -236,7 +269,11 @@ export function AlertSettingsPageClient() {
 
       await fetchRules()
       toast.success(form.id ? "Rule updated" : "Rule created")
-      setForm((current) => ({ ...defaultForm, unitId: current.unitId || units[0]?.unitId || "" }))
+      setForm((current) => ({
+        ...defaultForm,
+        unitId: fixedUnitId || current.unitId || units[0]?.unitId || "",
+        fieldKey: defaultFieldKey,
+      }))
     } catch {
       toast.error("Unable to save rule")
     } finally {
@@ -253,7 +290,7 @@ export function AlertSettingsPageClient() {
       enabled: rule.enabled,
       meterScope: rule.meterScope,
       meterKeys: rule.meterKeys,
-      fieldKey: rule.fieldKey ?? "VRN",
+      fieldKey: rule.fieldKey ?? defaultFieldKey,
       direction: rule.direction ?? "above",
       thresholdValue: rule.thresholdValue != null ? String(rule.thresholdValue) : "0",
     })
@@ -261,9 +298,18 @@ export function AlertSettingsPageClient() {
 
   const onDeleteRule = async (ruleId: string) => {
     try {
-      const response = await fetch(`/api/customer/alerts/rules/${ruleId}`, {
-        method: "DELETE",
-      })
+      const ruleUnitId = form.unitId
+      if (!ruleUnitId) {
+        toast.error("Missing unit")
+        return
+      }
+
+      const response = await fetch(
+        `${unitApiBase}/${encodeURIComponent(ruleUnitId)}/alert-rules/${ruleId}`,
+        {
+          method: "DELETE",
+        }
+      )
 
       if (!response.ok) {
         toast.error("Unable to delete rule")
@@ -273,7 +319,11 @@ export function AlertSettingsPageClient() {
       await fetchRules()
       toast.success("Rule deleted")
       if (form.id === ruleId) {
-        setForm((current) => ({ ...defaultForm, unitId: current.unitId || units[0]?.unitId || "" }))
+        setForm((current) => ({
+          ...defaultForm,
+          unitId: fixedUnitId || current.unitId || units[0]?.unitId || "",
+          fieldKey: defaultFieldKey,
+        }))
       }
     } catch {
       toast.error("Unable to delete rule")
@@ -313,6 +363,7 @@ export function AlertSettingsPageClient() {
               className="h-10 rounded-xl border border-input bg-white/90 px-3 text-sm font-normal tracking-normal text-foreground"
               value={form.unitId}
               onChange={(event) => setForm((current) => ({ ...current, unitId: event.target.value }))}
+              disabled={Boolean(fixedUnitId)}
             >
               {units.map((unit) => (
                 <option key={unit.unitId} value={unit.unitId}>
@@ -495,7 +546,13 @@ export function AlertSettingsPageClient() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setForm((current) => ({ ...defaultForm, unitId: current.unitId || units[0]?.unitId || "" }))}
+              onClick={() =>
+                setForm((current) => ({
+                  ...defaultForm,
+                  unitId: fixedUnitId || current.unitId || units[0]?.unitId || "",
+                  fieldKey: defaultFieldKey,
+                }))
+              }
             >
               Reset Form
             </Button>

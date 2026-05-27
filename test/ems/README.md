@@ -82,6 +82,7 @@ curl -L -o report.pdf 'http://localhost:3000/api/customer/ems/862360079818097/re
 ## What to validate in UI
 - Admin docs page: `/admin/docs/ems`
 - Admin device list/details: meter counts, no RTU/scaling controls
-- Customer device list + unit tabs (charts/logs/reports)
+- Customer EMS tabs: `charts`, `logs`, `reports`, `alert-settings`
 - Meter selector works with keys from `data` payload
 - Online/offline reflects connection payload status
+- Global sidebar Active Alerts shows open alerts from EMS and Flow

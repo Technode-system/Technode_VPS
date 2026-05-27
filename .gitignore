@@ -30,6 +30,7 @@ next/*.tsbuildinfo
 **/build/
 **/dist/
 
+/development
 # Logs and misc OS files
 *.log
 npm-debug.log*

@@ -93,6 +93,10 @@ const navGroups: NavGroup[] = [
             title: "EMS",
             href: "/admin/docs/ems",
           },
+          {
+            title: "Flow Meter",
+            href: "/admin/docs/flow-meter",
+          },
         ],
       },
     ],
@@ -116,6 +120,25 @@ const navGroups: NavGroup[] = [
           {
             title: "Customers",
             href: "/admin/devices/ems?view=customers",
+          },
+        ],
+      },
+      {
+        title: "Flow Meter",
+        href: "/admin/devices/flow",
+        icon: Gauge,
+        subItems: [
+          {
+            title: "Assigned Units",
+            href: "/admin/devices/flow?assignment=assigned",
+          },
+          {
+            title: "Unassigned Units",
+            href: "/admin/devices/flow?assignment=unassigned",
+          },
+          {
+            title: "Customers",
+            href: "/admin/devices/flow?view=customers",
           },
         ],
       },

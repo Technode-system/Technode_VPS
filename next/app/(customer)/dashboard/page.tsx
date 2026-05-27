@@ -1,6 +1,7 @@
 import { getCustomerSessionFromCookies } from "@/lib/auth"
 import { CustomerDashboardMap, type CustomerDeviceMapData } from "@/components/customer/dashboard/customer-dashboard-map"
 import { getCustomerEmsUnits } from "@/lib/ems/queries"
+import { getCustomerFlowUnits } from "@/lib/flow/queries"
 import { redirect } from "next/navigation"
 
 export const dynamic = "force-dynamic"
@@ -11,7 +12,11 @@ export default async function CustomerDashboardPage() {
     redirect("/login")
   }
 
-  const units = await getCustomerEmsUnits(session.customerId)
+  const [emsUnits, flowUnits] = await Promise.all([
+    getCustomerEmsUnits(session.customerId),
+    getCustomerFlowUnits(session.customerId),
+  ])
+  const units = [...emsUnits, ...flowUnits]
   const onlineUnits = units.filter(
     (unit) => unit.status.toLowerCase() === "online"
   )

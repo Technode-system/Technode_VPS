@@ -1,8 +1,16 @@
 import { NextResponse } from "next/server"
 
 import { isAlertRuleType, isAlertSeverity, isAlertStatus } from "@/lib/alerts/types"
+import {
+  mergePagedCombinedRows,
+  mergeRecentCombinedRows,
+} from "@/lib/alerts/aggregation"
 import { getCustomerSessionFromCookies } from "@/lib/auth"
 import { listAlertInstances, listRecentOpenUnseenAlerts } from "@/lib/alerts/store"
+import {
+  listFlowAlertInstances,
+  listRecentOpenUnseenFlowAlerts,
+} from "@/lib/flow-alerts/store"
 
 export async function GET(request: Request) {
   const session = await getCustomerSessionFromCookies()
@@ -22,7 +30,11 @@ export async function GET(request: Request) {
   const mode = (url.searchParams.get("mode") ?? "").trim().toLowerCase()
 
   if (mode === "recent") {
-    const rows = await listRecentOpenUnseenAlerts(session.customerId, limit)
+    const [emsRows, flowRows] = await Promise.all([
+      listRecentOpenUnseenAlerts(session.customerId, limit),
+      listRecentOpenUnseenFlowAlerts(session.customerId, limit),
+    ])
+    const rows = mergeRecentCombinedRows({ emsRows, flowRows, limit })
     return NextResponse.json({ rows })
   }
 
@@ -31,16 +43,44 @@ export async function GET(request: Request) {
   const type = isAlertRuleType(typeRaw) ? typeRaw : undefined
   const seen = seenRaw === "true" || seenRaw === "false" ? seenRaw : undefined
 
-  const result = await listAlertInstances(session.customerId, {
-    status,
-    severity,
-    type,
-    seen,
-    unitId,
-    meterKey,
-    page: Number.isFinite(page) ? page : 1,
-    limit: Number.isFinite(limit) ? limit : 20,
+  const safePage = Number.isFinite(page) ? Math.max(page, 1) : 1
+  const safeLimit = Number.isFinite(limit) ? Math.min(Math.max(limit, 1), 100) : 20
+  const expandedLimit = Math.max(safePage * safeLimit, 100)
+  const [emsResult, flowResult] = await Promise.all([
+    listAlertInstances(session.customerId, {
+      status,
+      severity,
+      type,
+      seen,
+      unitId,
+      meterKey,
+      page: 1,
+      limit: expandedLimit,
+    }),
+    listFlowAlertInstances(session.customerId, {
+      status,
+      severity,
+      type,
+      seen,
+      unitId,
+      meterKey,
+      page: 1,
+      limit: expandedLimit,
+    }),
+  ])
+
+  const combined = mergePagedCombinedRows({
+    emsRows: emsResult.rows,
+    flowRows: flowResult.rows,
   })
 
-  return NextResponse.json(result)
+  const start = (safePage - 1) * safeLimit
+  const rows = combined.slice(start, start + safeLimit)
+
+  return NextResponse.json({
+    page: safePage,
+    limit: safeLimit,
+    total: combined.length,
+    rows,
+  })
 }

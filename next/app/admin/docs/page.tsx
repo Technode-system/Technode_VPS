@@ -22,6 +22,15 @@ export default function AdminDocsPage() {
               MQTT topics, online/offline rule, and JSON payload reference.
             </p>
           </Link>
+          <Link
+            href="/admin/docs/flow-meter"
+            className="rounded-xl border bg-white/80 p-4 transition hover:bg-white"
+          >
+            <p className="text-sm font-semibold">Flow Meter</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Flow meter payload contract, topic patterns, and alert fields.
+            </p>
+          </Link>
         </div>
       </section>
     </div>

@@ -20,6 +20,8 @@ type RefreshOptions = {
   silent?: boolean
 }
 
+type DeviceKind = "ems" | "flow"
+
 type CustomerEmsContextType = {
   units: CustomerUnitSummary[]
   activeUnit: CustomerUnitDetail | null
@@ -30,6 +32,7 @@ type CustomerEmsContextType = {
   refreshUnits: (options?: RefreshOptions) => Promise<CustomerUnitSummary[] | null>
   refreshActiveUnit: (
     unitId: string,
+    deviceKind?: DeviceKind,
     options?: RefreshOptions
   ) => Promise<CustomerUnitDetail | null>
   refreshCurrentUnit: (
@@ -152,8 +155,11 @@ export function CustomerEmsProvider({
       setIsUnitsRefreshing(true)
 
       try {
-        const response = await fetch("/api/customer/ems", { cache: "no-store" })
-        if (!response.ok) {
+        const [emsResponse, flowResponse] = await Promise.all([
+          fetch("/api/customer/ems", { cache: "no-store" }),
+          fetch("/api/customer/flow", { cache: "no-store" }),
+        ])
+        if (!emsResponse.ok || !flowResponse.ok) {
           if (!silent && !hasUnitsRefreshError) {
             setHasUnitsRefreshError(true)
             toast.error("Unable to refresh devices right now")
@@ -161,10 +167,13 @@ export function CustomerEmsProvider({
           return null
         }
 
-        const data = (await response.json()) as {
+        const emsData = (await emsResponse.json()) as {
           units?: CustomerUnitSummary[]
         }
-        const nextUnits = data.units ?? []
+        const flowData = (await flowResponse.json()) as {
+          units?: CustomerUnitSummary[]
+        }
+        const nextUnits = [...(emsData.units ?? []), ...(flowData.units ?? [])]
 
         setUnits((current) => {
           const byUnitId = new Map(current.map((unit) => [unit.unitId, unit]))
@@ -195,12 +204,23 @@ export function CustomerEmsProvider({
   )
 
   const refreshActiveUnit = useCallback(
-    async (unitId: string, { silent = false }: RefreshOptions = {}) => {
+    async (
+      unitId: string,
+      deviceKind?: DeviceKind,
+      { silent = false }: RefreshOptions = {}
+    ) => {
       setIsActiveUnitRefreshing(true)
 
       try {
+        const inferredKind =
+          units.find((candidate) => candidate.unitId === unitId)?.deviceType?.toLowerCase() ===
+          "flow-meter"
+            ? "flow"
+            : "ems"
+        const resolvedKind = deviceKind ?? inferredKind
+
         const response = await fetch(
-          `/api/customer/ems/${encodeURIComponent(unitId)}`,
+          `/api/customer/${resolvedKind}/${encodeURIComponent(unitId)}`,
           {
             cache: "no-store",
           }
@@ -238,19 +258,24 @@ export function CustomerEmsProvider({
         setIsActiveUnitRefreshing(false)
       }
     },
-    [hasActiveUnitRefreshError, syncSummaryFromDetail]
+    [hasActiveUnitRefreshError, syncSummaryFromDetail, units]
   )
 
   const refreshCurrentUnit = useCallback(
     async (unitId: string, options?: RefreshOptions) => {
+      const deviceKind =
+        units.find((candidate) => candidate.unitId === unitId)?.deviceType?.toLowerCase() ===
+        "flow-meter"
+          ? "flow"
+          : "ems"
       const [, detail] = await Promise.all([
         refreshUnits(options),
-        refreshActiveUnit(unitId, options),
+        refreshActiveUnit(unitId, deviceKind, options),
       ])
 
       return detail
     },
-    [refreshActiveUnit, refreshUnits]
+    [refreshActiveUnit, refreshUnits, units]
   )
 
   useEffect(() => {

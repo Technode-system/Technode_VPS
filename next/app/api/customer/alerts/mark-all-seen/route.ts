@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 
 import { getCustomerSessionFromCookies } from "@/lib/auth"
 import { markAllAlertsSeen } from "@/lib/alerts/store"
+import { markAllFlowAlertsSeen } from "@/lib/flow-alerts/store"
 
 export async function POST() {
   const session = await getCustomerSessionFromCookies()
@@ -9,6 +10,10 @@ export async function POST() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
-  const updated = await markAllAlertsSeen(session.customerId)
+  const [emsUpdated, flowUpdated] = await Promise.all([
+    markAllAlertsSeen(session.customerId),
+    markAllFlowAlertsSeen(session.customerId),
+  ])
+  const updated = emsUpdated + flowUpdated
   return NextResponse.json({ updated })
 }

@@ -1,72 +1,72 @@
-# EMS MQTT Test
+# Local MQTT Test Runners
 
-Publish fake EMS snapshots from the repo root with Python.
+This folder contains local publishers for both device stacks:
 
-Install and run via the script (it auto-creates `test/ems/.venv` and installs deps there):
+- `test/ems` for EMS payloads
+- `test/flow` for Flow Meter payloads
 
-```bash
-./test/ems/run_ems_publisher.sh
-```
+Both use the same MQTT topic contract:
 
-Run the publisher:
+- Connection topic: `/{id}/connection`
+- Data topic: `/{id}/data`
+- `ID` must be numeric only.
 
-```bash
-./test/ems/run_ems_publisher.sh
-```
-
-Run direct DB injection (no MQTT):
+## EMS publisher
 
 ```bash
-PRISMA_DATABASE_URL="postgresql://user:pass@localhost:5432/dbname" ./test/ems/run_ems_db_injection.sh
+./test/ems/run_mqtt.sh
 ```
 
-Optional environment variables:
+Common overrides:
 
 ```bash
-EMS_TEST_BROKER_HOST=localhost
-EMS_TEST_BROKER_PORT=1883
-EMS_TEST_UNIT_ID=TN-862360078027385
-EMS_TEST_STATUS_TOPIC=/TN-862360078027385/status
-EMS_TEST_DATA_TOPIC=/TN-862360078027385/data
-EMS_TEST_INTERVAL_SECONDS=10
-EMS_TEST_MAX_MESSAGES=1 ./test/ems/run_ems_publisher.sh
+EMS_TEST_UNIT_ID=862360079818097 \
+EMS_TEST_BROKER_HOST=localhost \
+EMS_TEST_BROKER_PORT=1883 \
+EMS_TEST_INTERVAL_SECONDS=10 \
+./test/ems/run_mqtt.sh
 ```
 
-Optional DB injection variables:
+## Flow Meter publisher
 
 ```bash
-EMS_DB_URL=postgresql://user:pass@localhost:5432/dbname
-EMS_INJECT_UNIT_ID=TN-862360078027385
-EMS_INJECT_HOURS=25
-EMS_INJECT_RECORDS_PER_HOUR=30
-EMS_INJECT_SLAVE_COUNT=2
-EMS_INJECT_LOCATION=INDIA
-EMS_INJECT_DEVICE_TYPE="4G IOT GATEWAY"
-EMS_INJECT_TOPIC=/TN-862360078027385/data
-./test/ems/run_ems_db_injection.sh
+./test/flow/run_mqtt.sh
 ```
 
-Defaults:
+Common overrides:
 
-- connects automatically to `localhost:1883`
-- publishes status to `/{UNIT_ID}/status` (retained + LWT)
-- publishes telemetry to `/{UNIT_ID}/data`
-- sends exactly `2` slaves in every payload
-- publishes every `10` seconds
-- creates and reuses `test/ems/.venv`
-
-Status payloads used by the fake device:
-
-```json
-{"ID":"TN-862360078027385","state":"online","ts":"2026-04-15T12:34:56Z"}
+```bash
+FLOW_TEST_UNIT_ID=862360074067189 \
+FLOW_TEST_BROKER_HOST=localhost \
+FLOW_TEST_BROKER_PORT=1883 \
+FLOW_TEST_INTERVAL_SECONDS=10 \
+./test/flow/run_mqtt.sh
 ```
 
-```json
-{"ID":"TN-862360078027385","state":"offline","reason":"lwt","ts":"2026-04-15T12:35:30Z"}
-```
+## Start app-side workers
 
-Run the worker from `next/`:
+From `next/`:
 
 ```bash
 npm run ems:mqtt
+npm run flow:mqtt
+npm run mqtt:all
+```
+
+## Full stack runners
+
+From `development/`:
+
+```bash
+./run.sh ems
+./run.sh flow
+./run.sh both
+```
+
+Production-mode helper:
+
+```bash
+./run-prod.sh ems
+./run-prod.sh flow
+./run-prod.sh both
 ```

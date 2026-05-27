@@ -63,9 +63,13 @@ model Customer {
   password                  String?  @db.VarChar(255)
   company                   Company  @relation(fields: [company_id], references: [company_id], onDelete: Cascade)
   ems_units                 EmsUnit[]
+  flow_units                FlowUnit[]
   alert_recipients          AlertRecipient[]
   alert_rules               AlertRule[]
   alert_instances           AlertInstance[]
+  flow_alert_recipients     FlowAlertRecipient[]
+  flow_alert_rules          FlowAlertRule[]
+  flow_alert_instances      FlowAlertInstance[]
 
   @@unique([company_id, email])
   @@index([company_id])
@@ -123,6 +127,59 @@ model EmsLog {
   @@index([ems_unit_id, device_timestamp(sort: Desc)])
   @@index([created_at])
   @@map("ems_logs")
+}
+
+model FlowUnit {
+  id             BigInt    @id @default(autoincrement())
+  unit_id        String    @unique @db.VarChar(64)
+  display_name   String?   @db.VarChar(120)
+  customer_id    Int?
+  location_label String?   @db.VarChar(120)
+  latitude       Decimal?  @db.Decimal(10, 6)
+  longitude      Decimal?  @db.Decimal(10, 6)
+  device_type    String?   @db.VarChar(120)
+  topic_path     String?   @db.VarChar(255)
+  last_seen_at   DateTime?
+  last_status    String?   @db.VarChar(16)
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @updatedAt
+  customer       Customer? @relation(fields: [customer_id], references: [customer_id], onDelete: SetNull)
+  logs           FlowLog[]
+  meter_labels   FlowMeterLabel[]
+
+  @@index([customer_id])
+  @@index([last_seen_at])
+  @@map("flow_units")
+}
+
+model FlowMeterLabel {
+  id           BigInt   @id @default(autoincrement())
+  flow_unit_id BigInt
+  meter_key    String   @db.VarChar(64)
+  label        String   @db.VarChar(120)
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+  flow_unit    FlowUnit @relation(fields: [flow_unit_id], references: [id], onDelete: Cascade)
+
+  @@unique([flow_unit_id, meter_key])
+  @@index([flow_unit_id])
+  @@map("flow_meter_labels")
+}
+
+model FlowLog {
+  id               BigInt   @id @default(autoincrement())
+  flow_unit_id     BigInt
+  message_type     String   @db.VarChar(16)
+  status_value     String?  @db.VarChar(16)
+  device_timestamp DateTime
+  raw_payload      Json
+  data_payload     Json
+  created_at       DateTime @default(now())
+  flow_unit        FlowUnit @relation(fields: [flow_unit_id], references: [id], onDelete: Cascade)
+
+  @@index([flow_unit_id, device_timestamp(sort: Desc)])
+  @@index([created_at])
+  @@map("flow_logs")
 }
 
 model AlertRecipient {
@@ -208,4 +265,89 @@ model AlertEmailLog {
   @@index([alert_instance_id, sent_at(sort: Desc)])
   @@index([recipient_email, sent_at(sort: Desc)])
   @@map("alert_email_logs")
+}
+
+model FlowAlertRecipient {
+  id          BigInt   @id @default(autoincrement())
+  customer_id Int
+  name        String   @db.VarChar(120)
+  email       String   @db.VarChar(150)
+  role        String?  @db.VarChar(120)
+  phone       String?  @db.VarChar(40)
+  enabled     Boolean  @default(true)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  customer    Customer @relation(fields: [customer_id], references: [customer_id], onDelete: Cascade)
+
+  @@unique([customer_id, email])
+  @@index([customer_id, enabled])
+  @@map("flow_alert_recipients")
+}
+
+model FlowAlertRule {
+  id                    BigInt              @id @default(autoincrement())
+  customer_id           Int
+  unit_id               String              @db.VarChar(64)
+  type                  AlertRuleType
+  severity              AlertSeverity
+  enabled               Boolean             @default(true)
+  meter_scope           AlertMeterScope
+  meter_keys            String[]            @default([])
+  field_key             String?             @db.VarChar(120)
+  direction             AlertDirection?
+  threshold_value       Float?
+  created_at            DateTime            @default(now())
+  updated_at            DateTime            @updatedAt
+  customer              Customer            @relation(fields: [customer_id], references: [customer_id], onDelete: Cascade)
+  flow_alert_instances  FlowAlertInstance[]
+
+  @@index([customer_id, unit_id, enabled, type])
+  @@index([customer_id, enabled])
+  @@map("flow_alert_rules")
+}
+
+model FlowAlertInstance {
+  id                   BigInt              @id @default(autoincrement())
+  customer_id          Int
+  rule_id              BigInt
+  unit_id              String              @db.VarChar(64)
+  meter_key            String?             @db.VarChar(64)
+  field_key            String?             @db.VarChar(120)
+  type                 AlertRuleType
+  severity             AlertSeverity
+  status               AlertStatus
+  title                String              @db.VarChar(255)
+  message              String              @db.VarChar(500)
+  context_json         Json
+  trigger_value        Float?
+  threshold_value      Float?
+  seen_at              DateTime?
+  triggered_at         DateTime
+  resolved_at          DateTime?
+  last_emailed_at      DateTime?
+  created_at           DateTime            @default(now())
+  updated_at           DateTime            @updatedAt
+  customer             Customer            @relation(fields: [customer_id], references: [customer_id], onDelete: Cascade)
+  rule                 FlowAlertRule       @relation(fields: [rule_id], references: [id], onDelete: Cascade)
+  flow_alert_email_logs FlowAlertEmailLog[]
+
+  @@index([customer_id, status, triggered_at(sort: Desc)])
+  @@index([customer_id, seen_at, status])
+  @@index([rule_id, unit_id, meter_key, field_key, status])
+  @@index([unit_id, type, severity])
+  @@map("flow_alert_instances")
+}
+
+model FlowAlertEmailLog {
+  id                   BigInt                   @id @default(autoincrement())
+  alert_instance_id    BigInt
+  recipient_email      String                   @db.VarChar(150)
+  status               AlertEmailDeliveryStatus
+  error_message        String?                  @db.VarChar(500)
+  sent_at              DateTime                 @default(now())
+  alert_instance       FlowAlertInstance        @relation(fields: [alert_instance_id], references: [id], onDelete: Cascade)
+
+  @@index([alert_instance_id, sent_at(sort: Desc)])
+  @@index([recipient_email, sent_at(sort: Desc)])
+  @@map("flow_alert_email_logs")
 }

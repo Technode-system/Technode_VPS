@@ -19,8 +19,10 @@ export function Topbar() {
   const isActiveUnitRefreshing = ems?.isActiveUnitRefreshing ?? false
   const refreshCurrentUnit = ems?.refreshCurrentUnit
 
-  const routeMatch = pathname.match(/^\/devices\/ems\/([^/]+)\/(charts|logs|reports)$/)
-  const activeUnitId = routeMatch?.[1] ? decodeURIComponent(routeMatch[1]) : null
+  const routeMatch = pathname.match(
+    /^\/devices\/(ems|flow)\/([^/]+)\/(charts|logs|reports|alert-settings)$/
+  )
+  const activeUnitId = routeMatch?.[2] ? decodeURIComponent(routeMatch[2]) : null
   const isEmsDetailPage = Boolean(activeUnitId)
   const summaryUnit = useMemo(
     () => (ems?.units ?? []).find((unit) => unit.unitId === activeUnitId) ?? null,
@@ -62,8 +64,8 @@ export function Topbar() {
               void refreshCurrentUnit(activeUnitId)
             }}
             disabled={isRefreshing}
-            aria-label="Refresh EMS data"
-            title="Refresh EMS data"
+            aria-label="Refresh device data"
+            title="Refresh device data"
           >
             <RefreshCw
               className={cn("h-4 w-4", isRefreshing && "animate-spin")}

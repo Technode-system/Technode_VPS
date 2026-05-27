@@ -8,6 +8,7 @@ import { CustomerEmsProvider } from "@/contexts/customer-ems-context"
 import { UserProvider } from "@/contexts/user-context"
 import { getCustomerSessionFromCookies } from "@/lib/auth"
 import { getCustomerEmsUnits } from "@/lib/ems/queries"
+import { getCustomerFlowUnits } from "@/lib/flow/queries"
 
 export async function generateMetadata() {
   const session = await getCustomerSessionFromCookies()
@@ -28,7 +29,11 @@ export default async function CustomerLayout({
     redirect("/login")
   }
 
-  const units = await getCustomerEmsUnits(session.customerId)
+  const [emsUnits, flowUnits] = await Promise.all([
+    getCustomerEmsUnits(session.customerId),
+    getCustomerFlowUnits(session.customerId),
+  ])
+  const units = [...emsUnits, ...flowUnits]
 
   return (
     <UserProvider

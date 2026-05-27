@@ -87,6 +87,7 @@ export function CustomerDevicesPageClient({
       router.prefetch(`/devices/ems/${unit.unitId}/charts`)
       router.prefetch(`/devices/ems/${unit.unitId}/logs`)
       router.prefetch(`/devices/ems/${unit.unitId}/reports`)
+      router.prefetch(`/devices/ems/${unit.unitId}/alert-settings`)
     }
   }, [router, units])
 

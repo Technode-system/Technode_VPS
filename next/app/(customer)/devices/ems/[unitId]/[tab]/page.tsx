@@ -2,9 +2,10 @@ import { notFound, redirect } from "next/navigation"
 
 import { getCustomerSessionFromCookies } from "@/lib/auth"
 import { CustomerUnitTabClient } from "@/components/customer/ems/unit-tab-client"
+import { AlertSettingsPageClient } from "@/components/customer/alerts/alert-settings-page-client"
 import { getCustomerEmsUnitDetail } from "@/lib/ems/queries"
 
-const validTabs = new Set(["charts", "logs", "reports"])
+const validTabs = new Set(["charts", "logs", "reports", "alert-settings"])
 
 export const dynamic = "force-dynamic"
 
@@ -31,6 +32,10 @@ export default async function CustomerUnitTabPage({
 
   if (!unit) {
     notFound()
+  }
+
+  if (tab === "alert-settings") {
+    return <AlertSettingsPageClient deviceKind="ems" fixedUnitId={unitId} />
   }
 
   return <CustomerUnitTabClient initialUnit={unit} tab={tab} />

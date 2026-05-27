@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
+import { useEffect, useMemo, useState } from "react"
 import {
   Home,
   User,
@@ -14,7 +15,6 @@ import {
   Zap,
   CircuitBoard,
   BellRing,
-  Settings2,
   Users,
   Wifi,
   WifiOff,
@@ -47,6 +47,14 @@ import {
 } from "@/components/ui/sidebar"
 import { SidebarDeviceSkeleton } from "@/components/customer/ems/page-skeleton"
 
+type RecentAlert = {
+  id: string
+  title: string
+  severity: "critical" | "warning" | "info"
+  unitId: string
+  triggeredAt: string
+}
+
 export function CustomerSidebar({
   companySidebarImageUrl,
   companyName,
@@ -60,6 +68,7 @@ export function CustomerSidebar({
   const { state } = useSidebar()
   const { units, isUnitsLoading: devicesLoading } = useCustomerEms()
   const isCollapsed = state === "collapsed"
+  const [recentAlerts, setRecentAlerts] = useState<RecentAlert[]>([])
 
   const formatUnitId = (value: string) => {
     if (value.length <= 18) {
@@ -70,11 +79,11 @@ export function CustomerSidebar({
   }
 
   const getTypeLabel = (deviceType: string | null) => {
-    return deviceType === "ems" ? "EMS" : "DEVICE"
+    return deviceType === "flow-meter" ? "FLOW" : "EMS"
   }
 
   const getTypeIcon = (deviceType: string | null) => {
-    return deviceType === "ems" ? Zap : Cpu
+    return deviceType === "flow-meter" ? Cpu : Zap
   }
 
   const unitDisplayName = (unit: { unitId: string; displayName: string | null }) =>
@@ -84,8 +93,56 @@ export function CustomerSidebar({
       ? `${unit.displayName.trim()} (${unit.unitId})`
       : unit.unitId
 
-  const overviewHrefForUnit = (unitId: string) =>
-    `/devices/ems/${encodeURIComponent(unitId)}`
+  const deviceRoutePrefix = (deviceType: string | null) =>
+    deviceType?.toLowerCase() === "flow-meter" ? "flow" : "ems"
+  const overviewHrefForUnit = (unitId: string, deviceType: string | null) =>
+    `/devices/${deviceRoutePrefix(deviceType)}/${encodeURIComponent(unitId)}`
+
+  const alertSeverityClass = (severity: RecentAlert["severity"]) => {
+    if (severity === "critical") return "text-rose-300"
+    if (severity === "warning") return "text-amber-300"
+    return "text-sky-300"
+  }
+
+  const recentAlertsLabel = useMemo(() => {
+    if (recentAlerts.length === 0) {
+      return "No open alerts"
+    }
+
+    return `${recentAlerts.length} open alert${recentAlerts.length === 1 ? "" : "s"}`
+  }, [recentAlerts.length])
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function load() {
+      try {
+        const response = await fetch("/api/customer/alerts?mode=recent&limit=5", {
+          cache: "no-store",
+        })
+        if (!response.ok) {
+          return
+        }
+
+        const data = (await response.json()) as { rows?: RecentAlert[] }
+        if (!cancelled) {
+          setRecentAlerts(data.rows ?? [])
+        }
+      } catch {
+        // keep previous sidebar state on transient failures
+      }
+    }
+
+    void load()
+    const interval = window.setInterval(() => {
+      void load()
+    }, 20_000)
+
+    return () => {
+      cancelled = true
+      window.clearInterval(interval)
+    }
+  }, [])
 
   const isActive = (url: string, hasChildren = false) => {
     if (pathname === url) return true
@@ -166,21 +223,6 @@ export function CustomerSidebar({
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton
-                  isActive={isActive("/alerts/settings")}
-                  tooltip="Alert Settings"
-                  onClick={() => router.push("/alerts/settings")}
-                  className={cn(
-                    state === "expanded" &&
-                      isActive("/alerts/settings") &&
-                      "border-l-4 border-cyan-300 bg-white/12 pl-2 font-medium text-white"
-                  )}
-                >
-                  <Settings2 />
-                  <span>Alert Settings</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton
                   isActive={isActive("/mailing-list")}
                   tooltip="Mailing List"
                   onClick={() => router.push("/mailing-list")}
@@ -198,6 +240,36 @@ export function CustomerSidebar({
           </SidebarGroupContent>
         </SidebarGroup>
 
+        {state === "expanded" ? (
+          <SidebarGroup className="pt-0 pb-2">
+            <SidebarGroupLabel className="text-xs font-semibold tracking-[0.2em] text-sky-100/55 uppercase">
+              Active Alerts
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <div className="mx-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+                <p className="text-[11px] text-sky-100/70">{recentAlertsLabel}</p>
+                <div className="mt-2 space-y-2">
+                  {recentAlerts.slice(0, 4).map((alert) => (
+                    <button
+                      key={alert.id}
+                      type="button"
+                      onClick={() => router.push("/alerts")}
+                      className="flex w-full flex-col rounded-lg border border-white/10 bg-white/6 px-2 py-1.5 text-left transition hover:bg-white/12"
+                    >
+                      <span className={cn("truncate text-xs font-semibold", alertSeverityClass(alert.severity))}>
+                        {alert.title}
+                      </span>
+                      <span className="truncate text-[10px] text-sky-100/70">
+                        {alert.unitId} • {new Date(alert.triggeredAt).toLocaleString()}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ) : null}
+
         <SidebarGroup className="pt-0 pb-1">
           <SidebarGroupLabel className="text-xs font-semibold tracking-[0.2em] text-sky-100/55 uppercase">
             Devices
@@ -213,7 +285,10 @@ export function CustomerSidebar({
               ) : isCollapsed ? (
                 units.map((unit) => {
                   const DeviceIcon = getTypeIcon(unit.deviceType)
-                  const isUnitActive = pathname.includes(`/ems/${unit.unitId}`)
+                  const routePrefix = deviceRoutePrefix(unit.deviceType)
+                  const isUnitActive = pathname.includes(
+                    `/devices/${routePrefix}/${unit.unitId}`
+                  )
 
                   return (
                     <SidebarMenuItem key={unit.unitId}>
@@ -221,7 +296,7 @@ export function CustomerSidebar({
                         isActive={isUnitActive}
                         tooltip={unitTooltipLabel(unit)}
                         onClick={() =>
-                          router.push(overviewHrefForUnit(unit.unitId))
+                          router.push(overviewHrefForUnit(unit.unitId, unit.deviceType))
                         }
                         className="cursor-pointer"
                       >
@@ -238,26 +313,28 @@ export function CustomerSidebar({
               ) : (
                 units.map((unit) => {
                   const DeviceIcon = getTypeIcon(unit.deviceType)
+                  const routePrefix = deviceRoutePrefix(unit.deviceType)
+                  const unitBasePath = `/devices/${routePrefix}/${unit.unitId}`
 
                   return (
                     <Collapsible
                       key={unit.unitId}
                       asChild
-                      defaultOpen={pathname.includes(`/ems/${unit.unitId}`)}
+                      defaultOpen={pathname.includes(unitBasePath)}
                       className="group/unit"
                     >
                       <SidebarMenuItem>
                         <div className="flex items-center gap-1">
                           <SidebarMenuButton
-                            isActive={pathname.includes(`/ems/${unit.unitId}`)}
+                            isActive={pathname.includes(unitBasePath)}
                             tooltip={unitTooltipLabel(unit)}
                             onClick={() =>
-                              router.push(overviewHrefForUnit(unit.unitId))
+                              router.push(overviewHrefForUnit(unit.unitId, unit.deviceType))
                             }
                             className={cn(
                               "cursor-pointer",
                               state === "expanded" &&
-                                pathname.includes(`/ems/${unit.unitId}`) &&
+                                pathname.includes(unitBasePath) &&
                                 "bg-white/12 font-medium text-white shadow-[inset_3px_0_0_rgb(103_232_249)]"
                             )}
                           >
@@ -267,7 +344,7 @@ export function CustomerSidebar({
                                 className={cn(
                                   "text-[10px] font-semibold tracking-[0.18em]",
                                   !unit.displayName?.trim() && "uppercase",
-                                  pathname.includes(`/ems/${unit.unitId}`)
+                                  pathname.includes(unitBasePath)
                                     ? "text-sky-100"
                                     : "text-sky-100/60"
                                 )}
@@ -309,15 +386,11 @@ export function CustomerSidebar({
                               <SidebarMenuSub className="border-l-white/15">
                                 <SidebarMenuSubItem>
                                   <SidebarMenuSubButton
-                                    href={`/devices/ems/${unit.unitId}/charts`}
-                                    isActive={pathname.startsWith(
-                                      `/devices/ems/${unit.unitId}/charts`
-                                    )}
+                                    href={`${unitBasePath}/charts`}
+                                    isActive={pathname.startsWith(`${unitBasePath}/charts`)}
                                     className={cn(
                                       "transition-colors",
-                                      pathname.startsWith(
-                                        `/devices/ems/${unit.unitId}/charts`
-                                      )
+                                      pathname.startsWith(`${unitBasePath}/charts`)
                                         ? "bg-white/12 font-medium text-white before:absolute before:top-1/2 before:-left-[9px] before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-cyan-300"
                                         : "hover:bg-white/8"
                                     )}
@@ -330,15 +403,11 @@ export function CustomerSidebar({
                                 </SidebarMenuSubItem>
                                 <SidebarMenuSubItem>
                                   <SidebarMenuSubButton
-                                    href={`/devices/ems/${unit.unitId}/logs`}
-                                    isActive={pathname.startsWith(
-                                      `/devices/ems/${unit.unitId}/logs`
-                                    )}
+                                    href={`${unitBasePath}/logs`}
+                                    isActive={pathname.startsWith(`${unitBasePath}/logs`)}
                                     className={cn(
                                       "transition-colors",
-                                      pathname.startsWith(
-                                        `/devices/ems/${unit.unitId}/logs`
-                                      )
+                                      pathname.startsWith(`${unitBasePath}/logs`)
                                         ? "bg-white/12 font-medium text-white before:absolute before:top-1/2 before:-left-[9px] before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-cyan-300"
                                         : "hover:bg-white/8"
                                     )}
@@ -351,15 +420,11 @@ export function CustomerSidebar({
                                 </SidebarMenuSubItem>
                                 <SidebarMenuSubItem>
                                   <SidebarMenuSubButton
-                                    href={`/devices/ems/${unit.unitId}/reports`}
-                                    isActive={pathname.startsWith(
-                                      `/devices/ems/${unit.unitId}/reports`
-                                    )}
+                                    href={`${unitBasePath}/reports`}
+                                    isActive={pathname.startsWith(`${unitBasePath}/reports`)}
                                     className={cn(
                                       "transition-colors",
-                                      pathname.startsWith(
-                                        `/devices/ems/${unit.unitId}/reports`
-                                      )
+                                      pathname.startsWith(`${unitBasePath}/reports`)
                                         ? "bg-white/12 font-medium text-white before:absolute before:top-1/2 before:-left-[9px] before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-cyan-300"
                                         : "hover:bg-white/8"
                                     )}
@@ -367,6 +432,23 @@ export function CustomerSidebar({
                                     <CircuitBoard className="mr-1 h-3.5 w-3.5" />
                                     <span className="flex-1 truncate">
                                       Reports
+                                    </span>
+                                  </SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                <SidebarMenuSubItem>
+                                  <SidebarMenuSubButton
+                                    href={`${unitBasePath}/alert-settings`}
+                                    isActive={pathname.startsWith(`${unitBasePath}/alert-settings`)}
+                                    className={cn(
+                                      "transition-colors",
+                                      pathname.startsWith(`${unitBasePath}/alert-settings`)
+                                        ? "bg-white/12 font-medium text-white before:absolute before:top-1/2 before:-left-[9px] before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-cyan-300"
+                                        : "hover:bg-white/8"
+                                    )}
+                                  >
+                                    <BellRing className="mr-1 h-3.5 w-3.5" />
+                                    <span className="flex-1 truncate">
+                                      Alert Settings
                                     </span>
                                   </SidebarMenuSubButton>
                                 </SidebarMenuSubItem>

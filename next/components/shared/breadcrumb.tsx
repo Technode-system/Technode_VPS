@@ -26,10 +26,10 @@ export function AppBreadcrumb({ className }: { className?: string }) {
       "/hidden-admin-login",
       "/dashboard",
       "/alerts",
-      "/alerts/settings",
       "/mailing-list",
       "/profile",
       "/devices/ems",
+      "/devices/flow",
       "/admin",
       "/admin/dashboard",
       "/admin/companies",
@@ -38,17 +38,20 @@ export function AppBreadcrumb({ className }: { className?: string }) {
       "/admin/customers/create",
       "/admin/devices",
       "/admin/devices/ems",
+      "/admin/devices/flow",
       "/admin/docs",
       "/admin/docs/ems",
+      "/admin/docs/flow-meter",
     ]);
 
     if (staticRoutes.has(path)) return true;
     if (/^\/admin\/devices\/ems\/[^/]+$/.test(path)) return true;
+    if (/^\/admin\/devices\/flow\/[^/]+$/.test(path)) return true;
     if (/^\/admin\/companies\/[^/]+$/.test(path)) return true;
     if (/^\/devices\/ems\/[^/]+$/.test(path)) return true;
-    if (/^\/devices\/ems\/[^/]+\/(charts|logs|reports)$/.test(path)) return true;
-    if (/^\/alerts\/settings$/.test(path)) return true;
-
+    if (/^\/devices\/ems\/[^/]+\/(charts|logs|reports|alert-settings)$/.test(path)) return true;
+    if (/^\/devices\/flow\/[^/]+$/.test(path)) return true;
+    if (/^\/devices\/flow\/[^/]+\/(charts|logs|reports|alert-settings)$/.test(path)) return true;
     return false;
   };
 
