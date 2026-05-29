@@ -6,6 +6,14 @@ import { motion } from "framer-motion"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
+import { buildFlowDeviceGroups } from "@/lib/flow/device-view"
+
+type LatestMeter = {
+  meterKey: string
+  name: string
+  label: string | null
+}
+
 type CustomerUnitSummary = {
   id: string
   unitId: string
@@ -14,6 +22,7 @@ type CustomerUnitSummary = {
   locationLabel: string | null
   lastSeenAt: string | null
   meterCount: number
+  latestMeters: LatestMeter[]
 }
 
 function statusClasses(status: string) {
@@ -31,18 +40,16 @@ export function CustomerFlowDevicesPageClient({
   const [units, setUnits] = useState(initialUnits)
   const [hasRefreshError, setHasRefreshError] = useState(false)
 
-  function unitDisplayName(unit: CustomerUnitSummary) {
-    return unit.displayName?.trim() || unit.unitId
-  }
-
   useEffect(() => {
     const topUnits = units.slice(0, 8)
     for (const unit of topUnits) {
       router.prefetch(`/devices/flow/${unit.unitId}`)
       router.prefetch(`/devices/flow/${unit.unitId}/charts`)
       router.prefetch(`/devices/flow/${unit.unitId}/logs`)
-      router.prefetch(`/devices/flow/${unit.unitId}/reports`)
       router.prefetch(`/devices/flow/${unit.unitId}/alert-settings`)
+      for (const meter of unit.latestMeters) {
+        router.prefetch(`/devices/flow/${unit.unitId}/charts?meter=${meter.meterKey}`)
+      }
     }
   }, [router, units])
 
@@ -88,11 +95,13 @@ export function CustomerFlowDevicesPageClient({
     }
   }, [hasRefreshError])
 
+  const groups = buildFlowDeviceGroups(units)
+
   return (
     <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-      {units.map((unit) => (
+      {groups.map((group) => (
         <motion.article
-          key={unit.id}
+          key={group.id}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28 }}
@@ -103,28 +112,40 @@ export function CustomerFlowDevicesPageClient({
               <p className="text-xs font-semibold tracking-[0.1em] text-muted-foreground uppercase">
                 Flow Unit
               </p>
-              <p className="mt-2 truncate text-lg font-semibold">{unitDisplayName(unit)}</p>
+              <p className="mt-2 truncate text-lg font-semibold">{group.title}</p>
             </div>
 
             <div className="mt-3">
               <span
-                className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium ${statusClasses(unit.status)}`}
+                className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium ${statusClasses(group.status)}`}
               >
-                {unit.status}
+                {group.status}
               </span>
             </div>
             <p className="mt-1 text-sm text-muted-foreground">
-              {unit.locationLabel ?? "No location set"}
+              {group.locationLabel ?? "No location set"}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Metrics in latest snapshot: {unit.meterCount}
+              Slave devices in latest snapshot: {group.meterCount}
             </p>
-            <div className="mt-3">
+            <div className="mt-4 space-y-2">
+              {group.devices.map((device) => (
+                <Link
+                  key={device.meterKey}
+                  href={device.href}
+                  className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2 text-sm transition hover:bg-muted/30"
+                >
+                  <span className="font-medium">{device.title}</span>
+                  <span className="text-xs text-muted-foreground">Slave {device.meterKey}</span>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4">
               <Link
-                href={`/devices/flow/${unit.unitId}`}
+                href={`/devices/flow/${group.unitId}`}
                 className="inline-flex text-sm font-medium text-primary hover:underline"
               >
-                View Details
+                Open Unit
               </Link>
             </div>
           </div>

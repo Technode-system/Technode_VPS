@@ -12,7 +12,7 @@ export default async function CustomerFlowDevicesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Flow Meter Devices</h1>
-        <p className="text-sm text-muted-foreground">Select a flow meter unit to inspect snapshots and exports.</p>
+        <p className="text-sm text-muted-foreground">Select a flow meter unit to inspect live slave devices, charts, and logs.</p>
       </div>
 
       <CustomerFlowDevicesPageClient initialUnits={units} />
