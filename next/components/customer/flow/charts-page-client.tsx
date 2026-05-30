@@ -9,6 +9,9 @@ type DashboardData = {
   daily: Array<{ date: string; consumption: number }>
   weekConsumption: number
   todayConsumption: number
+  periodConsumption?: number
+  currentBucketConsumption?: number
+  range?: "24h" | "7d" | "30d"
 }
 
 type UnitSummary = {
@@ -22,6 +25,12 @@ type UnitSummary = {
   deviceType: string | null
   lastSeenAt: string | null
   meterCount: number
+}
+
+type MeterOption = {
+  meterKey: string
+  name: string
+  label: string | null
 }
 
 type AlertRow = {
@@ -40,21 +49,29 @@ type TabKey = (typeof tabs)[number]
 export function FlowChartsPageClient({
   unitId,
   unitDisplayName,
+  meterKey,
+  meters,
 }: {
   unitId: string
   unitDisplayName: string
+  meterKey: string
+  meters: MeterOption[]
 }) {
   const [activeTab, setActiveTab] = useState<TabKey>("TOTAL")
   const [dashboard, setDashboard] = useState<DashboardData | null>(null)
   const [units, setUnits] = useState<UnitSummary[]>([])
   const [alerts, setAlerts] = useState<AlertRow[]>([])
+  const [selectedRange, setSelectedRange] = useState<"24h" | "7d" | "30d">("7d")
 
   useEffect(() => {
     let cancelled = false
 
     async function load() {
       const [dashboardResponse, unitsResponse, alertsResponse] = await Promise.all([
-        fetch(`/api/customer/flow/${encodeURIComponent(unitId)}/dashboard`, { cache: "no-store" }),
+        fetch(
+          `/api/customer/flow/${encodeURIComponent(unitId)}/dashboard?meterKey=${encodeURIComponent(meterKey)}&range=${selectedRange}`,
+          { cache: "no-store" }
+        ),
         fetch("/api/customer/flow", { cache: "no-store" }),
         fetch("/api/customer/alerts?status=open&limit=20", { cache: "no-store" }),
       ])
@@ -80,7 +97,7 @@ export function FlowChartsPageClient({
     return () => {
       cancelled = true
     }
-  }, [unitId])
+  }, [meterKey, selectedRange, unitId])
 
   const mapDevices = useMemo(
     () =>
@@ -98,15 +115,64 @@ export function FlowChartsPageClient({
     [units]
   )
 
-  const weeklyChartRows = useMemo(() => {
+  const chartRows = useMemo(() => {
     return (dashboard?.daily ?? []).map((row) => ({
-      label: new Date(row.date).toLocaleDateString([], { month: "short", day: "2-digit" }),
+      label:
+        selectedRange === "24h"
+          ? new Date(row.date).toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            })
+          : new Date(row.date).toLocaleDateString([], {
+              month: "short",
+              day: "2-digit",
+            }),
       consumption: row.consumption,
     }))
-  }, [dashboard?.daily])
+  }, [dashboard?.daily, selectedRange])
+
+  const selectedMeter =
+    meters.find((meter) => meter.meterKey === meterKey) ?? null
+
+  const selectedRangeLabel =
+    selectedRange === "24h"
+      ? "Last 24 Hours"
+      : selectedRange === "7d"
+        ? "Last 7 Days"
+        : "Last 30 Days"
+
+  const consumptionCards = {
+    current: dashboard?.currentBucketConsumption ?? dashboard?.todayConsumption ?? 0,
+    period: dashboard?.periodConsumption ?? dashboard?.weekConsumption ?? 0,
+  }
 
   return (
     <div className="space-y-4">
+      <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            Active Flow Device
+          </p>
+          <h2 className="mt-1 text-xl font-semibold">
+            {selectedMeter?.label ?? selectedMeter?.name ?? `Slave ${meterKey}`}
+          </h2>
+          <p className="text-sm text-muted-foreground">{unitDisplayName}</p>
+        </div>
+        <label className="grid gap-1 text-sm">
+          <span className="text-muted-foreground">Water Consumption Range</span>
+          <select
+            value={selectedRange}
+            onChange={(event) =>
+              setSelectedRange(event.target.value as "24h" | "7d" | "30d")
+            }
+            className="h-10 rounded-xl border bg-background px-3"
+          >
+            <option value="24h">Last 24 Hours</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+          </select>
+        </label>
+      </div>
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {tabs.map((tab) => (
           <button
@@ -128,12 +194,12 @@ export function FlowChartsPageClient({
           <div className="space-y-3">
             <div className="grid gap-3 md:grid-cols-2">
               <article className="rounded border bg-card p-6 text-center">
-                <p className="text-4xl font-semibold">{(dashboard?.todayConsumption ?? 0).toFixed(2)} m³</p>
-                <p className="mt-2 text-muted-foreground">Consumed per day</p>
+                <p className="text-4xl font-semibold">{consumptionCards.current.toFixed(2)} m³</p>
+                <p className="mt-2 text-muted-foreground">Current interval</p>
               </article>
               <article className="rounded border bg-card p-6 text-center">
-                <p className="text-4xl font-semibold">{(dashboard?.weekConsumption ?? 0).toFixed(2)} m³</p>
-                <p className="mt-2 text-muted-foreground">Consumed per current week</p>
+                <p className="text-4xl font-semibold">{consumptionCards.period.toFixed(2)} m³</p>
+                <p className="mt-2 text-muted-foreground">{selectedRangeLabel}</p>
               </article>
             </div>
             <article className="rounded border bg-card p-4">
@@ -169,10 +235,13 @@ export function FlowChartsPageClient({
             </article>
           </div>
           <article className="rounded border bg-card p-4 xl:col-span-2">
-            <h3 className="text-3xl font-semibold">Water Consumption</h3>
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-3xl font-semibold">Water Consumption</h3>
+              <p className="text-sm text-muted-foreground">{selectedRangeLabel}</p>
+            </div>
             <div className="mt-4 h-[320px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={weeklyChartRows}>
+                <BarChart data={chartRows}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="label" />
                   <YAxis />
@@ -190,19 +259,22 @@ export function FlowChartsPageClient({
           <div className="space-y-3">
             <div className="grid gap-3 md:grid-cols-2">
               <article className="rounded border bg-card p-6 text-center">
-                <p className="text-4xl font-semibold">{(dashboard?.todayConsumption ?? 0).toFixed(2)} m³</p>
-                <p className="mt-2 text-muted-foreground">Consumed per day</p>
+                <p className="text-4xl font-semibold">{consumptionCards.current.toFixed(2)} m³</p>
+                <p className="mt-2 text-muted-foreground">Current interval</p>
               </article>
               <article className="rounded border bg-card p-6 text-center">
-                <p className="text-4xl font-semibold">{(dashboard?.weekConsumption ?? 0).toFixed(2)} m³</p>
-                <p className="mt-2 text-muted-foreground">Consumed per current week</p>
+                <p className="text-4xl font-semibold">{consumptionCards.period.toFixed(2)} m³</p>
+                <p className="mt-2 text-muted-foreground">{selectedRangeLabel}</p>
               </article>
             </div>
             <article className="rounded border bg-card p-4">
-              <h3 className="text-3xl font-semibold">Water Consumption</h3>
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-3xl font-semibold">Water Consumption</h3>
+                <p className="text-sm text-muted-foreground">{selectedRangeLabel}</p>
+              </div>
               <div className="mt-4 h-[440px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={weeklyChartRows}>
+                  <LineChart data={chartRows}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="label" />
                     <YAxis />
@@ -219,16 +291,18 @@ export function FlowChartsPageClient({
               <thead>
                 <tr className="border-b text-left text-muted-foreground">
                   <th className="py-2">Label</th>
-                  <th className="py-2">Consumed</th>
+                  <th className="py-2">Device Key</th>
                   <th className="py-2">Status</th>
                 </tr>
               </thead>
               <tbody>
-                {units.map((unit) => (
-                  <tr key={unit.id} className="border-b border-border/60">
-                    <td className="py-2">{unit.displayName ?? unit.unitId}</td>
-                    <td className="py-2">{(dashboard?.todayConsumption ?? 0).toFixed(2)} m³</td>
-                    <td className="py-2">{unit.status}</td>
+                {meters.map((meter) => (
+                  <tr key={meter.meterKey} className="border-b border-border/60">
+                    <td className="py-2">{meter.label ?? meter.name}</td>
+                    <td className="py-2">{meter.meterKey}</td>
+                    <td className="py-2">
+                      {meter.meterKey === meterKey ? "Selected" : "Available"}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -245,18 +319,20 @@ export function FlowChartsPageClient({
               <thead>
                 <tr className="border-b text-left text-muted-foreground">
                   <th className="py-2">Label</th>
-                  <th className="py-2">Consumed</th>
+                  <th className="py-2">Device Key</th>
                   <th className="py-2">Address</th>
                   <th className="py-2">Status</th>
                 </tr>
               </thead>
               <tbody>
-                {units.map((unit) => (
-                  <tr key={unit.id} className="border-b border-border/60">
-                    <td className="py-2">{unit.displayName ?? unit.unitId}</td>
-                    <td className="py-2">{(dashboard?.weekConsumption ?? 0).toFixed(2)} m³</td>
-                    <td className="py-2">{unit.locationLabel ?? "-"}</td>
-                    <td className="py-2">{unit.status}</td>
+                {meters.map((meter) => (
+                  <tr key={meter.meterKey} className="border-b border-border/60">
+                    <td className="py-2">{meter.label ?? meter.name}</td>
+                    <td className="py-2">{meter.meterKey}</td>
+                    <td className="py-2">Unit {unitId}</td>
+                    <td className="py-2">
+                      {meter.meterKey === meterKey ? "Selected" : "Available"}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -304,16 +380,18 @@ export function FlowChartsPageClient({
               <thead>
                 <tr className="border-b text-left text-muted-foreground">
                   <th className="py-2">Label</th>
-                  <th className="py-2">Consumed</th>
+                  <th className="py-2">Device Key</th>
                   <th className="py-2">Status</th>
                 </tr>
               </thead>
               <tbody>
-                {units.map((unit) => (
-                  <tr key={unit.id} className="border-b border-border/60">
-                    <td className="py-2">{unit.displayName ?? unit.unitId}</td>
-                    <td className="py-2">{(dashboard?.todayConsumption ?? 0).toFixed(2)} m³</td>
-                    <td className="py-2">{unit.status}</td>
+                {meters.map((meter) => (
+                  <tr key={meter.meterKey} className="border-b border-border/60">
+                    <td className="py-2">{meter.label ?? meter.name}</td>
+                    <td className="py-2">{meter.meterKey}</td>
+                    <td className="py-2">
+                      {meter.meterKey === meterKey ? "Selected" : "Available"}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -322,7 +400,9 @@ export function FlowChartsPageClient({
         </div>
       ) : null}
 
-      <p className="text-xs text-muted-foreground">Viewing: {unitDisplayName}</p>
+      <p className="text-xs text-muted-foreground">
+        Viewing: {unitDisplayName} / {selectedMeter?.label ?? selectedMeter?.name ?? `Slave ${meterKey}`}
+      </p>
     </div>
   )
 }
