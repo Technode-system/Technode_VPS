@@ -4,7 +4,7 @@ import { getCustomerSessionFromCookies } from "@/lib/auth"
 import { CustomerFlowUnitTabClient } from "@/components/customer/flow/unit-tab-client"
 import { getCustomerFlowUnitDetail } from "@/lib/flow/queries"
 
-const validTabs = new Set(["charts", "logs", "reports", "alert-settings"])
+const validTabs = new Set(["charts", "logs", "alert-settings"])
 
 export const dynamic = "force-dynamic"
 

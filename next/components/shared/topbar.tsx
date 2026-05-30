@@ -20,7 +20,7 @@ export function Topbar() {
   const refreshCurrentUnit = ems?.refreshCurrentUnit
 
   const routeMatch = pathname.match(
-    /^\/devices\/(ems|flow)\/([^/]+)\/(charts|logs|reports|alert-settings)$/
+    /^\/devices\/(ems|flow)\/([^/]+)\/(charts|logs|alert-settings)$/
   )
   const activeUnitId = routeMatch?.[2] ? decodeURIComponent(routeMatch[2]) : null
   const isEmsDetailPage = Boolean(activeUnitId)
