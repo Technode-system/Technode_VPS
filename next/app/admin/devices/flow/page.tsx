@@ -148,7 +148,7 @@ export default async function AdminEmsPage({
                   <th className="px-6 py-4 font-semibold">Unit ID</th>
                   <th className="px-6 py-4 font-semibold">Customer & Location</th>
                   <th className="px-6 py-4 font-semibold text-center">Status</th>
-                  <th className="px-6 py-4 font-semibold text-center">Meters</th>
+                  <th className="px-6 py-4 font-semibold text-center">Slave Devices</th>
                   <th className="px-6 py-4 text-right font-semibold">Action</th>
                 </tr>
               </thead>
