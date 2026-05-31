@@ -27,6 +27,11 @@ type UnitEditorProps = {
     deviceType: string | null
     lastSeenAt: string | null
     topicPath: string | null
+    meters: Array<{
+      meterKey: string
+      name: string
+      label: string | null
+    }>
   }
   customers: CustomerOption[]
 }
@@ -170,6 +175,31 @@ export function AdminFlowUnitEditor({ unit, customers }: UnitEditorProps) {
               <div className="rounded-2xl border bg-background/70 p-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">Topic</p>
                 <p className="mt-2 break-all text-sm font-semibold">{unit.topicPath ?? "-"}</p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border bg-background/70 p-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                Discovered Slave Devices
+              </p>
+              <div className="mt-3 space-y-2">
+                {unit.meters.length > 0 ? (
+                  unit.meters.map((meter) => (
+                    <div
+                      key={meter.meterKey}
+                      className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2 text-sm"
+                    >
+                      <div>
+                        <div className="font-semibold">{meter.label ?? meter.name}</div>
+                        <div className="text-xs text-muted-foreground">Key: {meter.meterKey}</div>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    No slave devices discovered yet.
+                  </p>
+                )}
               </div>
             </div>
 
