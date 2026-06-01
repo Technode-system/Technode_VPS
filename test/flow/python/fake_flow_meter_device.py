@@ -52,8 +52,16 @@ def build_data_payload() -> dict:
         "Signal": random.randint(45, 85),
         "Location": "PUMP STATION",
         "data": {
-            "Flow Rate": round(random.uniform(95.0, 110.0), 2),
-            "Totalize": round(13000 + random.uniform(0, 2000), 2),
+            "1": {
+                "name": "FLOW-METER-1",
+                "Flow Rate": round(random.uniform(95.0, 110.0), 2),
+                "Totalize": round(13000 + random.uniform(0, 1200), 2),
+            },
+            "2": {
+                "name": "FLOW-METER-2",
+                "Flow Rate": round(random.uniform(90.0, 105.0), 2),
+                "Totalize": round(12500 + random.uniform(0, 1200), 2),
+            },
         },
         "TS": now_epoch_seconds_str(),
         "DT": now_local_dt(),
@@ -141,7 +149,7 @@ def main() -> int:
 
         if data_result.rc == mqtt.MQTT_ERR_SUCCESS:
             print(
-                f"[flow-test] published {data_payload['ID']} with flow_rate={data_payload['data']['Flow Rate']} totalize={data_payload['data']['Totalize']} at {data_payload['DT']}"
+                f"[flow-test] published {data_payload['ID']} with slaves={', '.join(sorted(data_payload['data'].keys()))} at {data_payload['DT']}"
             )
         else:
             print(f"[flow-test] publish failed: {data_result.rc}", file=sys.stderr)
