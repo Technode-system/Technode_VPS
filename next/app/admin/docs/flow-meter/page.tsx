@@ -24,8 +24,16 @@ const dataExample = `{
   "Signal": 83,
   "Location": "PUMP STATION",
   "data": {
-    "Flow Rate": 102.56,
-    "Totalize": 13765.78
+    "1": {
+      "name": "FLOW-METER-1",
+      "Flow Rate": 102.56,
+      "Totalize": 13765.78
+    },
+    "2": {
+      "name": "FLOW-METER-2",
+      "Flow Rate": 98.21,
+      "Totalize": 12890.45
+    }
   },
   "TS": "1778332093",
   "DT": "2026-03-31 12:33:21"
@@ -63,7 +71,10 @@ export default function AdminFlowDocsPage() {
             Topic unit id and payload <code>ID</code> must match exactly.
           </li>
           <li>
-            Flow data payload must include <code>Flow Rate</code> or <code>Totalize</code> under <code>data</code>.
+            Flow data payload must include one or more slave keys under <code>data</code>.
+          </li>
+          <li>
+            Each slave object must include <code>Flow Rate</code> or <code>Totalize</code>.
           </li>
         </ul>
       </section>
@@ -75,7 +86,7 @@ export default function AdminFlowDocsPage() {
             Primary status source is <code>/connection</code> payload <code>Status</code> with values <code>Online</code>/<code>Offline</code>.
           </li>
           <li>
-            Data payloads are telemetry snapshots with direct flow metrics.
+            Data payloads are telemetry snapshots where each nested key in <code>data</code> is a separate slave device.
           </li>
         </ul>
       </section>
