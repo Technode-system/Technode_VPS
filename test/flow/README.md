@@ -12,7 +12,7 @@ Layout:
 - Connection topic: `/{id}/connection`
 - Data topic: `/{id}/data`
 - ID must be numeric only.
-- Data payload metrics: `data["Flow Rate"]` and `data["Totalize"]`
+- Data payload is a keyed slave map under `data`, for example `data["1"]["Flow Rate"]`.
 
 ## 1) MQTT publisher flow
 
@@ -55,24 +55,18 @@ While logged in as customer:
 ```bash
 curl -s 'http://localhost:3000/api/customer/flow'
 curl -s 'http://localhost:3000/api/customer/flow/862360074067189'
-curl -s 'http://localhost:3000/api/customer/flow/862360074067189/summary?range=7d&meterKey=flow'
-curl -s 'http://localhost:3000/api/customer/flow/862360074067189/current-hourly?meterKey=flow'
-curl -s 'http://localhost:3000/api/customer/flow/862360074067189/voltage-hourly?meterKey=flow'
-curl -s 'http://localhost:3000/api/customer/flow/862360074067189/energy-analytics?meterKey=flow&dailyRange=30d'
-curl -s 'http://localhost:3000/api/customer/flow/862360074067189/reports/count?meterKey=flow&reportRange=7d'
-```
-
-Report exports:
-
-```bash
-curl -L -o flow-report.csv 'http://localhost:3000/api/customer/flow/862360074067189/reports/csv?meterKey=flow&reportRange=7d'
-curl -L -o flow-report.pdf 'http://localhost:3000/api/customer/flow/862360074067189/reports/pdf?meterKey=flow&reportType=raw&reportRange=7d'
+curl -s 'http://localhost:3000/api/customer/flow/862360074067189/dashboard?meterKey=1&range=24h'
+curl -s 'http://localhost:3000/api/customer/flow/862360074067189/summary?range=7d&meterKey=1'
+curl -s 'http://localhost:3000/api/customer/flow/862360074067189/current-hourly?meterKey=1'
+curl -s 'http://localhost:3000/api/customer/flow/862360074067189/voltage-hourly?meterKey=2'
+curl -s 'http://localhost:3000/api/customer/flow/862360074067189/energy-analytics?meterKey=2'
 ```
 
 ## What to validate in UI
 
 - Admin docs page: `/admin/docs/flow-meter`
 - Admin flow devices pages: `/admin/devices/flow`
-- Customer flow tabs: `charts`, `logs`, `reports`, `alert-settings`
+- Customer flow tabs: `charts`, `logs`, `alert-settings`
+- Customer devices page shows slave-device cards under each flow unit
 - Online/offline reflects connection payload status
 - Global sidebar Active Alerts shows open alerts from EMS and Flow
