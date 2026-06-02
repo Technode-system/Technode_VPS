@@ -43,12 +43,11 @@ export function CustomerFlowDevicesPageClient({
   useEffect(() => {
     const topUnits = units.slice(0, 8)
     for (const unit of topUnits) {
-      router.prefetch(`/devices/flow/${unit.unitId}`)
       router.prefetch(`/devices/flow/${unit.unitId}/charts`)
       router.prefetch(`/devices/flow/${unit.unitId}/logs`)
       router.prefetch(`/devices/flow/${unit.unitId}/alert-settings`)
       for (const meter of unit.latestMeters) {
-        router.prefetch(`/devices/flow/${unit.unitId}/charts?meter=${meter.meterKey}`)
+        router.prefetch(`/devices/flow/${unit.unitId}/meters/${meter.meterKey}`)
       }
     }
   }, [router, units])
@@ -142,7 +141,7 @@ export function CustomerFlowDevicesPageClient({
             </div>
             <div className="mt-4">
               <Link
-                href={`/devices/flow/${group.unitId}`}
+                href={group.unitHref}
                 className="inline-flex text-sm font-medium text-primary hover:underline"
               >
                 Open Unit

@@ -650,7 +650,7 @@ export async function getCustomerFlowDashboardData({
 }: {
   customerId: number
   unitId: string
-  meterKey: string
+  meterKey?: string | null
   range: "24h" | "7d" | "30d"
 }) {
   const unit = await getCustomerUnitForLogs({ customerId, unitId })
@@ -677,8 +677,11 @@ export async function getCustomerFlowDashboardData({
     timestamp: log.device_timestamp,
     payload: log.data_payload,
   }))
-  const summary = buildFlowConsumptionSeries(rows, { meterKey })
-  const daily = buildFlowConsumptionBuckets(rows, { meterKey, range })
+  const summary = buildFlowConsumptionSeries(rows, { meterKey: meterKey ?? undefined })
+  const daily = buildFlowConsumptionBuckets(rows, {
+    meterKey: meterKey ?? undefined,
+    range,
+  })
   const currentBucketConsumption = daily[daily.length - 1]?.consumption ?? 0
 
   return {

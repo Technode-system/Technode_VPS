@@ -1,9 +1,8 @@
 "use client"
 
-import { usePathname, useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
-import { useEffect, useMemo, useState } from "react"
+import { usePathname, useRouter } from "next/navigation"
 import {
   Home,
   User,
@@ -20,6 +19,7 @@ import {
   WifiOff,
 } from "lucide-react"
 
+import { getCustomerDeviceLandingHref } from "@/lib/customer/device-navigation"
 import { cn } from "@/lib/utils"
 import { useUser } from "@/contexts/user-context"
 import { useCustomerEms } from "@/contexts/customer-ems-context"
@@ -47,14 +47,6 @@ import {
 } from "@/components/ui/sidebar"
 import { SidebarDeviceSkeleton } from "@/components/customer/ems/page-skeleton"
 
-type RecentAlert = {
-  id: string
-  title: string
-  severity: "critical" | "warning" | "info"
-  unitId: string
-  triggeredAt: string
-}
-
 export function CustomerSidebar({
   companySidebarImageUrl,
   companyName,
@@ -68,7 +60,6 @@ export function CustomerSidebar({
   const { state } = useSidebar()
   const { units, isUnitsLoading: devicesLoading } = useCustomerEms()
   const isCollapsed = state === "collapsed"
-  const [recentAlerts, setRecentAlerts] = useState<RecentAlert[]>([])
 
   const formatUnitId = (value: string) => {
     if (value.length <= 18) {
@@ -95,54 +86,6 @@ export function CustomerSidebar({
 
   const deviceRoutePrefix = (deviceType: string | null) =>
     deviceType?.toLowerCase() === "flow-meter" ? "flow" : "ems"
-  const overviewHrefForUnit = (unitId: string, deviceType: string | null) =>
-    `/devices/${deviceRoutePrefix(deviceType)}/${encodeURIComponent(unitId)}`
-
-  const alertSeverityClass = (severity: RecentAlert["severity"]) => {
-    if (severity === "critical") return "text-rose-300"
-    if (severity === "warning") return "text-amber-300"
-    return "text-sky-300"
-  }
-
-  const recentAlertsLabel = useMemo(() => {
-    if (recentAlerts.length === 0) {
-      return "No open alerts"
-    }
-
-    return `${recentAlerts.length} open alert${recentAlerts.length === 1 ? "" : "s"}`
-  }, [recentAlerts.length])
-
-  useEffect(() => {
-    let cancelled = false
-
-    async function load() {
-      try {
-        const response = await fetch("/api/customer/alerts?mode=recent&limit=5", {
-          cache: "no-store",
-        })
-        if (!response.ok) {
-          return
-        }
-
-        const data = (await response.json()) as { rows?: RecentAlert[] }
-        if (!cancelled) {
-          setRecentAlerts(data.rows ?? [])
-        }
-      } catch {
-        // keep previous sidebar state on transient failures
-      }
-    }
-
-    void load()
-    const interval = window.setInterval(() => {
-      void load()
-    }, 20_000)
-
-    return () => {
-      cancelled = true
-      window.clearInterval(interval)
-    }
-  }, [])
 
   const isActive = (url: string, hasChildren = false) => {
     if (pathname === url) return true
@@ -240,36 +183,6 @@ export function CustomerSidebar({
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {state === "expanded" ? (
-          <SidebarGroup className="pt-0 pb-2">
-            <SidebarGroupLabel className="text-xs font-semibold tracking-[0.2em] text-sky-100/55 uppercase">
-              Active Alerts
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <div className="mx-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
-                <p className="text-[11px] text-sky-100/70">{recentAlertsLabel}</p>
-                <div className="mt-2 space-y-2">
-                  {recentAlerts.slice(0, 4).map((alert) => (
-                    <button
-                      key={alert.id}
-                      type="button"
-                      onClick={() => router.push("/alerts")}
-                      className="flex w-full flex-col rounded-lg border border-white/10 bg-white/6 px-2 py-1.5 text-left transition hover:bg-white/12"
-                    >
-                      <span className={cn("truncate text-xs font-semibold", alertSeverityClass(alert.severity))}>
-                        {alert.title}
-                      </span>
-                      <span className="truncate text-[10px] text-sky-100/70">
-                        {alert.unitId} • {new Date(alert.triggeredAt).toLocaleString()}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        ) : null}
-
         <SidebarGroup className="pt-0 pb-1">
           <SidebarGroupLabel className="text-xs font-semibold tracking-[0.2em] text-sky-100/55 uppercase">
             Devices
@@ -295,9 +208,7 @@ export function CustomerSidebar({
                       <SidebarMenuButton
                         isActive={isUnitActive}
                         tooltip={unitTooltipLabel(unit)}
-                        onClick={() =>
-                          router.push(overviewHrefForUnit(unit.unitId, unit.deviceType))
-                        }
+                        onClick={() => router.push(getCustomerDeviceLandingHref(unit))}
                         className="cursor-pointer"
                       >
                         <DeviceIcon className="h-4 w-4 shrink-0" />
@@ -328,9 +239,7 @@ export function CustomerSidebar({
                           <SidebarMenuButton
                             isActive={pathname.includes(unitBasePath)}
                             tooltip={unitTooltipLabel(unit)}
-                            onClick={() =>
-                              router.push(overviewHrefForUnit(unit.unitId, unit.deviceType))
-                            }
+                            onClick={() => router.push(getCustomerDeviceLandingHref(unit))}
                             className={cn(
                               "cursor-pointer",
                               state === "expanded" &&
@@ -419,21 +328,23 @@ export function CustomerSidebar({
                                   </SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                                 <SidebarMenuSubItem>
-                                  <SidebarMenuSubButton
-                                    href={`${unitBasePath}/reports`}
-                                    isActive={pathname.startsWith(`${unitBasePath}/reports`)}
-                                    className={cn(
-                                      "transition-colors",
-                                      pathname.startsWith(`${unitBasePath}/reports`)
-                                        ? "bg-white/12 font-medium text-white before:absolute before:top-1/2 before:-left-[9px] before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-cyan-300"
-                                        : "hover:bg-white/8"
-                                    )}
-                                  >
-                                    <CircuitBoard className="mr-1 h-3.5 w-3.5" />
-                                    <span className="flex-1 truncate">
-                                      Reports
-                                    </span>
-                                  </SidebarMenuSubButton>
+                                  {deviceRoutePrefix(unit.deviceType) === "ems" ? (
+                                    <SidebarMenuSubButton
+                                      href={`${unitBasePath}/reports`}
+                                      isActive={pathname.startsWith(`${unitBasePath}/reports`)}
+                                      className={cn(
+                                        "transition-colors",
+                                        pathname.startsWith(`${unitBasePath}/reports`)
+                                          ? "bg-white/12 font-medium text-white before:absolute before:top-1/2 before:-left-[9px] before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-cyan-300"
+                                          : "hover:bg-white/8"
+                                      )}
+                                    >
+                                      <CircuitBoard className="mr-1 h-3.5 w-3.5" />
+                                      <span className="flex-1 truncate">
+                                        Reports
+                                      </span>
+                                    </SidebarMenuSubButton>
+                                  ) : null}
                                 </SidebarMenuSubItem>
                                 <SidebarMenuSubItem>
                                   <SidebarMenuSubButton

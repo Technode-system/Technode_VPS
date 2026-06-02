@@ -166,34 +166,24 @@ export function CustomerFlowUnitTabClient({
   if (tab === "charts") {
     return (
       <div className="space-y-4">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold">
-              {unit.displayName?.trim() || unit.unitId} Charts
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Viewing {selectedMeter?.label ?? selectedMeter?.name ?? `Slave ${effectiveMeterKey}`}
-            </p>
-          </div>
-          <label className="grid gap-1 text-sm">
-            <span className="text-muted-foreground">Flow Device</span>
-            <select
-              value={effectiveMeterKey}
-              onChange={(event) => setSelectedMeterKey(event.target.value)}
-              className="h-10 rounded-xl border bg-background px-3"
-            >
-              {availableMeters.map((meter) => (
-                <option key={meter.meterKey} value={meter.meterKey}>
-                  {meter.label ?? meter.name}
-                </option>
-              ))}
-            </select>
-          </label>
+        <div>
+          <h1 className="text-2xl font-semibold">
+            {unit.displayName?.trim() || unit.unitId} Charts
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Average view for all flow meters in this unit
+          </p>
         </div>
         <FlowChartsPageClient
+          mode="aggregate"
           unitId={unit.unitId}
           unitDisplayName={unit.displayName?.trim() || unit.unitId}
-          meterKey={effectiveMeterKey}
+          unitStatus={unit.status}
+          unitLocationLabel={unit.locationLabel}
+          latitude={unit.latitude}
+          longitude={unit.longitude}
+          deviceType={unit.deviceType}
+          lastSeenAt={unit.lastSeenAt}
           meters={availableMeters}
         />
       </div>

@@ -19,10 +19,15 @@ export function Topbar() {
   const isActiveUnitRefreshing = ems?.isActiveUnitRefreshing ?? false
   const refreshCurrentUnit = ems?.refreshCurrentUnit
 
-  const routeMatch = pathname.match(
+  const tabRouteMatch = pathname.match(
     /^\/devices\/(ems|flow)\/([^/]+)\/(charts|logs|alert-settings)$/
   )
-  const activeUnitId = routeMatch?.[2] ? decodeURIComponent(routeMatch[2]) : null
+  const meterRouteMatch = pathname.match(/^\/devices\/flow\/([^/]+)\/meters\/([^/]+)$/)
+  const activeUnitId = tabRouteMatch?.[2]
+    ? decodeURIComponent(tabRouteMatch[2])
+    : meterRouteMatch?.[1]
+      ? decodeURIComponent(meterRouteMatch[1])
+      : null
   const isEmsDetailPage = Boolean(activeUnitId)
   const summaryUnit = useMemo(
     () => (ems?.units ?? []).find((unit) => unit.unitId === activeUnitId) ?? null,

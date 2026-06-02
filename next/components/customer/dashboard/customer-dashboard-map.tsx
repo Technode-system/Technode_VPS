@@ -30,10 +30,27 @@ type MarkerIcons = {
 export function CustomerDashboardMap({ devices }: { devices: CustomerDeviceMapData[] }) {
   const [icons, setIcons] = useState<MarkerIcons | null>(null)
   const [isMounted, setIsMounted] = useState(false)
+  const mappedDevices = devices.filter(
+    (device) => device.latitude !== null && device.longitude !== null
+  )
 
   useEffect(() => {
     setIsMounted(true)
   }, [])
+
+  useEffect(() => {
+    if (!isMounted) {
+      return
+    }
+
+    const timer = window.setTimeout(() => {
+      window.dispatchEvent(new Event("resize"))
+    }, 0)
+
+    return () => {
+      window.clearTimeout(timer)
+    }
+  }, [isMounted])
 
   useEffect(() => {
     let active = true
@@ -72,24 +89,31 @@ export function CustomerDashboardMap({ devices }: { devices: CustomerDeviceMapDa
 
   if (!isMounted) {
     return (
-      <div className="relative flex-1 min-h-[400px] w-full overflow-hidden rounded-[24px] border app-card-surface bg-slate-50 dark:bg-slate-900">
+      <div className="relative h-[400px] w-full overflow-hidden rounded-[24px] border app-card-surface bg-slate-50 dark:bg-slate-900">
         <div className="h-full w-full animate-pulse bg-slate-200/70 dark:bg-slate-800/70" />
       </div>
     )
   }
 
   return (
-    <div className="relative flex-1 min-h-[400px] w-full overflow-hidden rounded-[24px] border app-card-surface bg-slate-50 dark:bg-slate-900">
-      <MapContainer center={[20.5937, 78.9629]} zoom={5} scrollWheelZoom={true} style={{ height: "100%", width: "100%", zIndex: 0 }}>
+    <div className="relative h-[400px] w-full overflow-hidden rounded-[24px] border app-card-surface bg-slate-50 dark:bg-slate-900">
+      <MapContainer
+        center={[20.5937, 78.9629]}
+        zoom={5}
+        scrollWheelZoom={true}
+        style={{ height: "100%", minHeight: "400px", width: "100%", zIndex: 0 }}
+      >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {icons &&
-          devices
-            .filter((d) => d.latitude && d.longitude)
-            .map((device) => {
+          mappedDevices.map((device) => {
               const isOnline = device.status.toLowerCase() === "online"
+              const routePrefix =
+                device.deviceType?.toLowerCase() === "flow-meter"
+                  ? "flow"
+                  : "ems"
               return (
                 <Marker key={device.id} position={[device.latitude!, device.longitude!]} icon={isOnline ? icons.onlineIcon : icons.offlineIcon}>
                   <Popup autoPan={false}>
@@ -122,7 +146,7 @@ export function CustomerDashboardMap({ devices }: { devices: CustomerDeviceMapDa
 
                       <div className="mt-3">
                         <Link
-                          href={`/devices/ems/${device.unitId}`}
+                          href={`/devices/${routePrefix}/${device.unitId}`}
                           className="block w-full rounded-[6px] bg-primary py-1.5 text-center text-[10px] font-medium text-primary-foreground transition-opacity hover:opacity-90 active:scale-95 shadow-sm"
                         >
                           View Details
@@ -134,6 +158,13 @@ export function CustomerDashboardMap({ devices }: { devices: CustomerDeviceMapDa
               )
             })}
       </MapContainer>
+      {mappedDevices.length === 0 ? (
+        <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3">
+          <p className="rounded-full border bg-white/90 px-3 py-1 text-xs text-muted-foreground shadow-sm">
+            No mapped coordinates available for this device yet
+          </p>
+        </div>
+      ) : null}
     </div>
   )
 }

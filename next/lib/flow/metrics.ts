@@ -115,40 +115,86 @@ function asDate(value: Date | string) {
   return value instanceof Date ? value : new Date(value)
 }
 
-function getFlowSeriesPoints(rows: FlowSeriesRow[], meterKey: string) {
+function readTargetMeters(
+  payload: Prisma.JsonValue | unknown,
+  meterKey?: string
+) {
+  const meters = readStoredFlowMeters(payload)
+
+  if (meterKey) {
+    const meter = meters[meterKey]
+    return meter ? [[meterKey, meter] as const] : []
+  }
+
+  return Object.entries(meters)
+}
+
+function getFlowSeriesPoints(rows: FlowSeriesRow[], meterKey?: string) {
   return rows
     .map((row) => {
-      const meter = readStoredFlowMeters(row.payload)[meterKey]
-      if (!meter) {
+      const targetMeters = readTargetMeters(row.payload, meterKey)
+      if (targetMeters.length === 0) {
         return null
       }
 
+      const flowRates = targetMeters
+        .map(([, meter]) => getFlowMetricValue(meter, "Flow Rate"))
+        .filter((value): value is number => value != null)
+      const totalizes = targetMeters
+        .map(([, meter]) => getFlowMetricValue(meter, "Totalize"))
+        .filter((value): value is number => value != null)
+
       return {
         timestamp: asDate(row.timestamp),
-        flowRate: getFlowMetricValue(meter, "Flow Rate"),
-        totalize: getFlowMetricValue(meter, "Totalize"),
+        flowRate:
+          flowRates.length > 0
+            ? flowRates.reduce((sum, value) => sum + value, 0) / flowRates.length
+            : null,
+        totalize:
+          totalizes.length > 0
+            ? totalizes.reduce((sum, value) => sum + value, 0)
+            : null,
       }
     })
     .filter((row): row is NonNullable<typeof row> => row !== null)
     .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
 }
 
+function sumMeterTotalizeDeltas(rows: FlowSeriesRow[], meterKey?: string) {
+  const valuesByMeter = new Map<string, number[]>()
+
+  for (const row of rows) {
+    for (const [key, meter] of readTargetMeters(row.payload, meterKey)) {
+      const totalize = getFlowMetricValue(meter, "Totalize")
+      if (totalize == null) {
+        continue
+      }
+
+      const values = valuesByMeter.get(key) ?? []
+      values.push(totalize)
+      valuesByMeter.set(key, values)
+    }
+  }
+
+  return Array.from(valuesByMeter.values()).reduce((sum, values) => {
+    if (values.length <= 1) {
+      return sum
+    }
+
+    return sum + Math.max(Math.max(...values) - Math.min(...values), 0)
+  }, 0)
+}
+
 export function buildFlowConsumptionSeries(
   rows: FlowSeriesRow[],
-  options: { meterKey: string }
+  options: { meterKey?: string }
 ) {
   const points = getFlowSeriesPoints(rows, options.meterKey)
-  const totalizes = points
-    .map((point) => point.totalize)
-    .filter((value): value is number => value != null)
   const flowRates = points
     .map((point) => point.flowRate)
     .filter((value): value is number => value != null)
 
-  const totalizeDelta =
-    totalizes.length > 1
-      ? Math.max(Math.max(...totalizes) - Math.min(...totalizes), 0)
-      : 0
+  const totalizeDelta = sumMeterTotalizeDeltas(rows, options.meterKey)
 
   const averageFlowRate =
     flowRates.length > 0
@@ -183,16 +229,14 @@ function bucketStartAt(range: FlowConsumptionRange, now: Date) {
 export function buildFlowConsumptionBuckets(
   rows: FlowSeriesRow[],
   options: {
-    meterKey: string
+    meterKey?: string
     range: FlowConsumptionRange
     now?: Date
   }
 ) {
   const now = options.now ?? new Date()
   const startAt = bucketStartAt(options.range, now)
-  const pointMap = getFlowSeriesPoints(rows, options.meterKey).filter(
-    (point) => point.timestamp.getTime() >= startAt.getTime()
-  )
+  const rangedRows = rows.filter((row) => asDate(row.timestamp).getTime() >= startAt.getTime())
 
   const buckets =
     options.range === "24h"
@@ -214,19 +258,18 @@ export function buildFlowConsumptionBuckets(
         })
 
   return buckets.map((bucket) => {
-    const values = pointMap
-      .filter(
-        (point) =>
-          point.timestamp.getTime() >= bucket.start.getTime() &&
-          point.timestamp.getTime() < bucket.end.getTime() &&
-          point.totalize != null
-      )
-      .map((point) => point.totalize as number)
-
     return {
       date: bucket.start.toISOString(),
-      consumption:
-        values.length > 1 ? Math.max(Math.max(...values) - Math.min(...values), 0) : 0,
+      consumption: sumMeterTotalizeDeltas(
+        rangedRows.filter((row) => {
+          const timestamp = asDate(row.timestamp).getTime()
+          return (
+            timestamp >= bucket.start.getTime() &&
+            timestamp < bucket.end.getTime()
+          )
+        }),
+        options.meterKey
+      ),
     }
   })
 }

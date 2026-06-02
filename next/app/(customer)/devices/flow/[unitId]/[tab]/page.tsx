@@ -1,6 +1,10 @@
 import { notFound, redirect } from "next/navigation"
 
 import { getCustomerSessionFromCookies } from "@/lib/auth"
+import {
+  getCustomerFlowMeterHref,
+  resolveCustomerFlowUnitId,
+} from "@/lib/customer/device-navigation"
 import { CustomerFlowUnitTabClient } from "@/components/customer/flow/unit-tab-client"
 import { getCustomerFlowUnitDetail } from "@/lib/flow/queries"
 
@@ -10,13 +14,24 @@ export const dynamic = "force-dynamic"
 
 export default async function CustomerFlowUnitTabPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ unitId: string; tab: string }>
+  searchParams: Promise<{ meter?: string | string[] }>
 }) {
   const { unitId, tab } = await params
+  const resolvedUnitId = resolveCustomerFlowUnitId(unitId)
 
   if (!validTabs.has(tab)) {
     notFound()
+  }
+
+  if (tab === "charts") {
+    const { meter } = await searchParams
+    const meterKey = Array.isArray(meter) ? meter[0] : meter
+    if (meterKey?.trim()) {
+      redirect(getCustomerFlowMeterHref(unitId, meterKey.trim()))
+    }
   }
 
   const session = await getCustomerSessionFromCookies()
@@ -26,7 +41,7 @@ export default async function CustomerFlowUnitTabPage({
 
   const unit = await getCustomerFlowUnitDetail({
     customerId: session.customerId,
-    unitId,
+    unitId: resolvedUnitId,
   })
 
   if (!unit) {

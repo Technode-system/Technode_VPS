@@ -52,6 +52,7 @@ export function AppBreadcrumb({ className }: { className?: string }) {
     if (/^\/devices\/ems\/[^/]+\/(charts|logs|reports|alert-settings)$/.test(path)) return true;
     if (/^\/devices\/flow\/[^/]+$/.test(path)) return true;
     if (/^\/devices\/flow\/[^/]+\/(charts|logs|alert-settings)$/.test(path)) return true;
+    if (/^\/devices\/flow\/[^/]+\/meters\/[^/]+$/.test(path)) return true;
     return false;
   };
 
