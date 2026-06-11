@@ -510,38 +510,59 @@ export async function countCustomerFlowRawRows({
   meterKey,
   startAt,
   endAt,
+  batchSize = 2_000,
 }: {
   customerId: number
   unitId: string
   meterKey: string
   startAt?: Date
   endAt?: Date
+  batchSize?: number
 }): Promise<number | null> {
   const unit = await getCustomerUnitForLogs({ customerId, unitId })
   if (!unit) {
     return null
   }
 
+  const safeBatchSize = Math.min(Math.max(Math.floor(batchSize), 100), 10_000)
   const deviceTimestampFilter = buildDeviceTimestampFilter({ startAt, endAt })
-
-  const rows = await prisma.flowLog.findMany({
-    where: {
-      flow_unit_id: unit.id,
-      message_type: "data",
-      ...(deviceTimestampFilter ? { device_timestamp: deviceTimestampFilter } : {}),
-    },
-    orderBy: [{ id: "asc" }],
-    select: {
-      id: true,
-      device_timestamp: true,
-      data_payload: true,
-    },
-  })
-
+  let cursorId: bigint | null = null
   let count = 0
-  for (const log of rows) {
-    if (mapRawCsvRow({ log, meterKey })) {
-      count += 1
+
+  while (true) {
+    const rows: Array<{
+      id: bigint
+      device_timestamp: Date
+      data_payload: Prisma.JsonValue
+    }> = await prisma.flowLog.findMany({
+      where: {
+        flow_unit_id: unit.id,
+        message_type: "data",
+        ...(deviceTimestampFilter ? { device_timestamp: deviceTimestampFilter } : {}),
+        ...(cursorId ? { id: { gt: cursorId } } : {}),
+      },
+      orderBy: [{ id: "asc" }],
+      take: safeBatchSize,
+      select: {
+        id: true,
+        device_timestamp: true,
+        data_payload: true,
+      },
+    })
+
+    if (rows.length === 0) {
+      break
+    }
+
+    for (const log of rows) {
+      if (mapRawCsvRow({ log, meterKey })) {
+        count += 1
+      }
+    }
+
+    cursorId = rows[rows.length - 1]?.id ?? null
+    if (rows.length < safeBatchSize) {
+      break
     }
   }
 
@@ -554,38 +575,59 @@ export async function* streamCustomerFlowRawRows({
   meterKey,
   startAt,
   endAt,
+  batchSize = 2_000,
 }: {
   customerId: number
   unitId: string
   meterKey: string
   startAt?: Date
   endAt?: Date
+  batchSize?: number
 }): AsyncGenerator<CustomerFlowRawCsvRow, void, void> {
   const unit = await getCustomerUnitForLogs({ customerId, unitId })
   if (!unit) {
     return
   }
 
+  const safeBatchSize = Math.min(Math.max(Math.floor(batchSize), 100), 10_000)
   const deviceTimestampFilter = buildDeviceTimestampFilter({ startAt, endAt })
+  let cursorId: bigint | null = null
 
-  const rows = await prisma.flowLog.findMany({
-    where: {
-      flow_unit_id: unit.id,
-      message_type: "data",
-      ...(deviceTimestampFilter ? { device_timestamp: deviceTimestampFilter } : {}),
-    },
-    orderBy: [{ id: "asc" }],
-    select: {
-      id: true,
-      device_timestamp: true,
-      data_payload: true,
-    },
-  })
+  while (true) {
+    const rows: Array<{
+      id: bigint
+      device_timestamp: Date
+      data_payload: Prisma.JsonValue
+    }> = await prisma.flowLog.findMany({
+      where: {
+        flow_unit_id: unit.id,
+        message_type: "data",
+        ...(deviceTimestampFilter ? { device_timestamp: deviceTimestampFilter } : {}),
+        ...(cursorId ? { id: { gt: cursorId } } : {}),
+      },
+      orderBy: [{ id: "asc" }],
+      take: safeBatchSize,
+      select: {
+        id: true,
+        device_timestamp: true,
+        data_payload: true,
+      },
+    })
 
-  for (const log of rows) {
-    const row = mapRawCsvRow({ log, meterKey })
-    if (row) {
-      yield row
+    if (rows.length === 0) {
+      break
+    }
+
+    for (const log of rows) {
+      const row = mapRawCsvRow({ log, meterKey })
+      if (row) {
+        yield row
+      }
+    }
+
+    cursorId = rows[rows.length - 1]?.id ?? null
+    if (rows.length < safeBatchSize) {
+      break
     }
   }
 }

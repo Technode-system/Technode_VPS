@@ -2,15 +2,52 @@
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
+import { toast } from "sonner"
 
 import { AlertSettingsPageClient } from "@/components/customer/alerts/alert-settings-page-client"
 import type { CustomerUnitDetail } from "@/components/customer/ems/types"
 import { FlowChartsPageClient } from "@/components/customer/flow/charts-page-client"
+import { FlowReportsPanel } from "@/components/customer/flow/reports/flow-reports-panel"
+import {
+  flowReportDateRangeLabel,
+  selectFlowReportRows,
+  type FlowReportExportFormat,
+  type FlowReportRange,
+  type FlowReportRow,
+} from "@/components/customer/flow/reports/report-export"
+import { useUser } from "@/contexts/user-context"
 
 type LogsApiResponse = {
   logs: CustomerUnitDetail["logs"]
   nextCursor: string | null
   hasMore: boolean
+}
+
+function toDateParam(date: Date) {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, "0")
+  const day = String(date.getDate()).padStart(2, "0")
+  return `${year}-${month}-${day}`
+}
+
+function mapFlowReportRows(
+  logs: CustomerUnitDetail["logs"],
+  meterKey: string
+): FlowReportRow[] {
+  return logs
+    .map((log) => {
+      const meter = log.meters.find((entry) => entry.meterKey === meterKey) ?? log.meters[0]
+      if (!meter) {
+        return null
+      }
+
+      return {
+        timestamp: log.deviceTimestamp,
+        flowRate: meter.metrics.find((metric) => metric.key === "Flow Rate")?.value ?? null,
+        totalize: meter.metrics.find((metric) => metric.key === "Totalize")?.value ?? null,
+      } satisfies FlowReportRow
+    })
+    .filter((row): row is FlowReportRow => row !== null)
 }
 
 export function CustomerFlowUnitTabClient({
@@ -21,6 +58,7 @@ export function CustomerFlowUnitTabClient({
   tab: string
 }) {
   const searchParams = useSearchParams()
+  const { user } = useUser()
   const [unit, setUnit] = useState(initialUnit)
   const [cursor, setCursor] = useState<string | null>(null)
   const [logsRows, setLogsRows] = useState(initialUnit.logs)
@@ -29,6 +67,12 @@ export function CustomerFlowUnitTabClient({
   const [selectedMeterKey, setSelectedMeterKey] = useState(
     initialUnit.latestMeters[0]?.meterKey ?? ""
   )
+  const [reportRange, setReportRange] = useState<FlowReportRange>("30d")
+  const [customStartDate, setCustomStartDate] = useState<Date | undefined>(undefined)
+  const [customEndDate, setCustomEndDate] = useState<Date | undefined>(undefined)
+  const [reportRowsInRangeCount, setReportRowsInRangeCount] = useState<number | null>(null)
+  const [isReportRowsInRangeCountLoading, setIsReportRowsInRangeCountLoading] =
+    useState(false)
   const lastAppliedMeterQueryRef = useRef<string | null>(null)
 
   useEffect(() => {
@@ -129,6 +173,149 @@ export function CustomerFlowUnitTabClient({
   const effectiveMeterKey = selectedMeterKey || availableMeters[0]?.meterKey || "flow"
   const selectedMeter =
     availableMeters.find((meter) => meter.meterKey === effectiveMeterKey) ?? null
+  const reportTrendRows = useMemo(
+    () => mapFlowReportRows(unit.logs, effectiveMeterKey),
+    [effectiveMeterKey, unit.logs]
+  )
+  const reportRows = useMemo(
+    () =>
+      selectFlowReportRows({
+        rows: reportTrendRows,
+        reportRange,
+        customStartDate,
+        customEndDate,
+      }),
+    [customEndDate, customStartDate, reportRange, reportTrendRows]
+  )
+  const unitDisplayName = unit.displayName?.trim() || unit.unitId
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadReportRowsInRangeCount() {
+      if (tab !== "reports") {
+        setIsReportRowsInRangeCountLoading(false)
+        setReportRowsInRangeCount(null)
+        return
+      }
+
+      if (!effectiveMeterKey) {
+        setIsReportRowsInRangeCountLoading(false)
+        setReportRowsInRangeCount(0)
+        return
+      }
+
+      setIsReportRowsInRangeCountLoading(true)
+
+      const params = new URLSearchParams()
+      params.set("meterKey", effectiveMeterKey)
+      params.set("reportRange", reportRange)
+
+      if (reportRange === "custom") {
+        if (customStartDate) {
+          params.set("startDate", toDateParam(customStartDate))
+        }
+        if (customEndDate) {
+          params.set("endDate", toDateParam(customEndDate))
+        }
+      }
+
+      try {
+        const response = await fetch(
+          `/api/customer/flow/${encodeURIComponent(unit.unitId)}/reports/count?${params.toString()}`,
+          { cache: "no-store" }
+        )
+
+        if (!response.ok) {
+          return
+        }
+
+        const data = (await response.json()) as { rowCount?: number }
+        if (!cancelled) {
+          setReportRowsInRangeCount(
+            typeof data.rowCount === "number" && Number.isFinite(data.rowCount)
+              ? Math.max(0, Math.floor(data.rowCount))
+              : 0
+          )
+        }
+      } catch {
+        return
+      } finally {
+        if (!cancelled) {
+          setIsReportRowsInRangeCountLoading(false)
+        }
+      }
+    }
+
+    void loadReportRowsInRangeCount()
+
+    return () => {
+      cancelled = true
+    }
+  }, [
+    customEndDate,
+    customStartDate,
+    effectiveMeterKey,
+    reportRange,
+    tab,
+    unit.unitId,
+  ])
+
+  function buildRawCsvExportUrl(dateRangeLabel: string) {
+    const params = new URLSearchParams()
+    params.set("meterKey", effectiveMeterKey)
+    params.set("reportRange", reportRange)
+    params.set("dateRangeLabel", dateRangeLabel)
+
+    if (reportRange === "custom") {
+      if (customStartDate) {
+        params.set("startDate", toDateParam(customStartDate))
+      }
+      if (customEndDate) {
+        params.set("endDate", toDateParam(customEndDate))
+      }
+    }
+
+    return `/api/customer/flow/${encodeURIComponent(unit.unitId)}/reports/csv?${params.toString()}`
+  }
+
+  function buildPdfExportUrl(dateRangeLabel: string) {
+    const params = new URLSearchParams()
+    params.set("meterKey", effectiveMeterKey)
+    params.set("reportRange", reportRange)
+    params.set("dateRangeLabel", dateRangeLabel)
+
+    if (reportRange === "custom") {
+      if (customStartDate) {
+        params.set("startDate", toDateParam(customStartDate))
+      }
+      if (customEndDate) {
+        params.set("endDate", toDateParam(customEndDate))
+      }
+    }
+
+    return `/api/customer/flow/${encodeURIComponent(unit.unitId)}/reports/pdf?${params.toString()}`
+  }
+
+  function exportReport(format: FlowReportExportFormat) {
+    if (!effectiveMeterKey) {
+      toast.error("Please select a meter before exporting")
+      return
+    }
+
+    if ((reportRowsInRangeCount ?? 0) === 0 && reportRows.length === 0) {
+      toast.error("No data available for export")
+      return
+    }
+
+    const dateRangeLabel = flowReportDateRangeLabel(reportRows)
+    const anchor = document.createElement("a")
+    anchor.href =
+      format === "csv" ? buildRawCsvExportUrl(dateRangeLabel) : buildPdfExportUrl(dateRangeLabel)
+    anchor.rel = "noopener"
+    anchor.click()
+    toast.success(format === "csv" ? "Raw CSV export started" : "PDF export started")
+  }
 
   async function loadMoreLogs() {
     if (isLoadingMoreLogs || !hasMoreLogs) {
@@ -168,7 +355,7 @@ export function CustomerFlowUnitTabClient({
       <div className="space-y-4">
         <div>
           <h1 className="text-2xl font-semibold">
-            {unit.displayName?.trim() || unit.unitId} Charts
+            {unitDisplayName} Charts
           </h1>
           <p className="text-sm text-muted-foreground">
             Average view for all flow meters in this unit
@@ -177,7 +364,7 @@ export function CustomerFlowUnitTabClient({
         <FlowChartsPageClient
           mode="aggregate"
           unitId={unit.unitId}
-          unitDisplayName={unit.displayName?.trim() || unit.unitId}
+          unitDisplayName={unitDisplayName}
           unitStatus={unit.status}
           unitLocationLabel={unit.locationLabel}
           latitude={unit.latitude}
@@ -187,6 +374,29 @@ export function CustomerFlowUnitTabClient({
           meters={availableMeters}
         />
       </div>
+    )
+  }
+
+  if (tab === "reports") {
+    return (
+      <FlowReportsPanel
+        unitDisplayName={unitDisplayName}
+        effectiveMeterKey={effectiveMeterKey}
+        availableMeters={availableMeters}
+        onMeterChange={setSelectedMeterKey}
+        reportRange={reportRange}
+        onReportRangeChange={setReportRange}
+        onExport={exportReport}
+        reportRows={reportRows}
+        customStartDate={customStartDate}
+        customEndDate={customEndDate}
+        onCustomStartDateChange={setCustomStartDate}
+        onCustomEndDateChange={setCustomEndDate}
+        companyName={user?.companyName ?? ""}
+        companyLoginImageUrl={user?.companyLoginImageUrl ?? ""}
+        reportRowsInRangeCount={reportRowsInRangeCount}
+        isReportRowsInRangeCountLoading={isReportRowsInRangeCountLoading}
+      />
     )
   }
 
@@ -221,7 +431,7 @@ export function CustomerFlowUnitTabClient({
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <h1 className="text-2xl font-semibold">
-              {unit.displayName?.trim() || unit.unitId} Logs
+              {unitDisplayName} Logs
             </h1>
             <p className="text-sm text-muted-foreground">
               Viewing {selectedMeter?.label ?? selectedMeter?.name ?? `Slave ${effectiveMeterKey}`}

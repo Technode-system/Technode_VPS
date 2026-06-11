@@ -45,6 +45,7 @@ export function CustomerFlowDevicesPageClient({
     for (const unit of topUnits) {
       router.prefetch(`/devices/flow/${unit.unitId}/charts`)
       router.prefetch(`/devices/flow/${unit.unitId}/logs`)
+      router.prefetch(`/devices/flow/${unit.unitId}/reports`)
       router.prefetch(`/devices/flow/${unit.unitId}/alert-settings`)
       for (const meter of unit.latestMeters) {
         router.prefetch(`/devices/flow/${unit.unitId}/meters/${meter.meterKey}`)

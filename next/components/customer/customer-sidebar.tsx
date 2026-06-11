@@ -328,23 +328,21 @@ export function CustomerSidebar({
                                   </SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                                 <SidebarMenuSubItem>
-                                  {deviceRoutePrefix(unit.deviceType) === "ems" ? (
-                                    <SidebarMenuSubButton
-                                      href={`${unitBasePath}/reports`}
-                                      isActive={pathname.startsWith(`${unitBasePath}/reports`)}
-                                      className={cn(
-                                        "transition-colors",
-                                        pathname.startsWith(`${unitBasePath}/reports`)
-                                          ? "bg-white/12 font-medium text-white before:absolute before:top-1/2 before:-left-[9px] before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-cyan-300"
-                                          : "hover:bg-white/8"
-                                      )}
-                                    >
-                                      <CircuitBoard className="mr-1 h-3.5 w-3.5" />
-                                      <span className="flex-1 truncate">
-                                        Reports
-                                      </span>
-                                    </SidebarMenuSubButton>
-                                  ) : null}
+                                  <SidebarMenuSubButton
+                                    href={`${unitBasePath}/reports`}
+                                    isActive={pathname.startsWith(`${unitBasePath}/reports`)}
+                                    className={cn(
+                                      "transition-colors",
+                                      pathname.startsWith(`${unitBasePath}/reports`)
+                                        ? "bg-white/12 font-medium text-white before:absolute before:top-1/2 before:-left-[9px] before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-cyan-300"
+                                        : "hover:bg-white/8"
+                                    )}
+                                  >
+                                    <CircuitBoard className="mr-1 h-3.5 w-3.5" />
+                                    <span className="flex-1 truncate">
+                                      Reports
+                                    </span>
+                                  </SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                                 <SidebarMenuSubItem>
                                   <SidebarMenuSubButton
