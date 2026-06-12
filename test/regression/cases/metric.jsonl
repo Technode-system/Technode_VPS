@@ -137,3 +137,5 @@
 {"name":"reject metric '37.125L'","kind":"metric","input":"37.125L","expected":null}
 {"name":"reject metric '66.125e'","kind":"metric","input":"66.125e","expected":null}
 {"name":"parse metric ' 74 '","kind":"metric","input":" 74 ","expected":74.0}
+{"name":"reject metric '-10%'","kind":"metric","input":"-10%","expected":null}
+{"name":"reject metric '-9.5,000'","kind":"metric","input":"-9.5,000","expected":null}
