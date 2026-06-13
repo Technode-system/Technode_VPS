@@ -149,3 +149,5 @@
 {"name":"reject metric '-25,000'","kind":"metric","input":"-25,000","expected":null}
 {"name":"reject metric '-11.125oops'","kind":"metric","input":"-11.125oops","expected":null}
 {"name":"parse metric ' 75 '","kind":"metric","input":" 75 ","expected":75.0}
+{"name":"reject metric '4.5%'","kind":"metric","input":"4.5%","expected":null}
+{"name":"parse metric '40.125'","kind":"metric","input":"40.125","expected":40.125}
