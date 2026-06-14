@@ -161,3 +161,5 @@
 {"name":"parse metric ' 97.5 '","kind":"metric","input":" 97.5 ","expected":97.5}
 {"name":"reject metric '39.5e+'","kind":"metric","input":"39.5e+","expected":null}
 {"name":"reject metric '61.5 litres'","kind":"metric","input":"61.5 litres","expected":null}
+{"name":"reject metric '-85oops'","kind":"metric","input":"-85oops","expected":null}
+{"name":"reject metric '-31e'","kind":"metric","input":"-31e","expected":null}
