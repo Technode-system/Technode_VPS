@@ -175,3 +175,5 @@
 {"name":"reject metric '4oops'","kind":"metric","input":"4oops","expected":null}
 {"name":"reject metric '-63.5oops'","kind":"metric","input":"-63.5oops","expected":null}
 {"name":"reject metric '89%'","kind":"metric","input":"89%","expected":null}
+{"name":"reject metric '22.125,000'","kind":"metric","input":"22.125,000","expected":null}
+{"name":"reject metric '-58e'","kind":"metric","input":"-58e","expected":null}
