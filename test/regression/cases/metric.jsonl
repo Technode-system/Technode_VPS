@@ -173,3 +173,5 @@
 {"name":"reject metric '47.5e+'","kind":"metric","input":"47.5e+","expected":null}
 {"name":"reject metric '-87/s'","kind":"metric","input":"-87/s","expected":null}
 {"name":"reject metric '4oops'","kind":"metric","input":"4oops","expected":null}
+{"name":"reject metric '-63.5oops'","kind":"metric","input":"-63.5oops","expected":null}
+{"name":"reject metric '89%'","kind":"metric","input":"89%","expected":null}
