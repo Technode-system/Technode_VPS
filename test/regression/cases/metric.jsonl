@@ -183,3 +183,5 @@
 {"name":"parse metric ' -80 '","kind":"metric","input":" -80 ","expected":-80.0}
 {"name":"reject metric '7.125e+'","kind":"metric","input":"7.125e+","expected":null}
 {"name":"reject metric '39.125oops'","kind":"metric","input":"39.125oops","expected":null}
+{"name":"reject metric '89.5%'","kind":"metric","input":"89.5%","expected":null}
+{"name":"reject metric '-13.125/s'","kind":"metric","input":"-13.125/s","expected":null}
