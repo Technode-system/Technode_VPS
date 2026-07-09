@@ -203,3 +203,5 @@
 {"name":"reject metric '8.125/s'","kind":"metric","input":"8.125/s","expected":null}
 {"name":"reject metric '56.5oops'","kind":"metric","input":"56.5oops","expected":null}
 {"name":"reject metric '94L'","kind":"metric","input":"94L","expected":null}
+{"name":"reject metric '81.5/s'","kind":"metric","input":"81.5/s","expected":null}
+{"name":"reject metric '-54.125%'","kind":"metric","input":"-54.125%","expected":null}
