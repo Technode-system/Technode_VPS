@@ -211,3 +211,5 @@
 {"name":"parse metric '67'","kind":"metric","input":"67","expected":67.0}
 {"name":"parse metric '-84'","kind":"metric","input":"-84","expected":-84.0}
 {"name":"parse metric '98e2'","kind":"metric","input":"98e2","expected":9800.0}
+{"name":"reject metric '-62.125e+'","kind":"metric","input":"-62.125e+","expected":null}
+{"name":"reject metric '39.125L'","kind":"metric","input":"39.125L","expected":null}
