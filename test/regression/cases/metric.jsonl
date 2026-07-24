@@ -239,3 +239,5 @@
 {"name":"reject metric '26.125%'","kind":"metric","input":"26.125%","expected":null}
 {"name":"reject metric '117%'","kind":"metric","input":"117%","expected":null}
 {"name":"reject metric '26.125e+'","kind":"metric","input":"26.125e+","expected":null}
+{"name":"reject metric '-1/s'","kind":"metric","input":"-1/s","expected":null}
+{"name":"reject metric '11.125L'","kind":"metric","input":"11.125L","expected":null}
