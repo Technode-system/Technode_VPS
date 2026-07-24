@@ -229,3 +229,5 @@
 {"name":"reject metric '-90.5oops'","kind":"metric","input":"-90.5oops","expected":null}
 {"name":"reject metric '23.125oops'","kind":"metric","input":"23.125oops","expected":null}
 {"name":"reject metric '-42.125e'","kind":"metric","input":"-42.125e","expected":null}
+{"name":"reject metric '22.5 litres'","kind":"metric","input":"22.5 litres","expected":null}
+{"name":"reject metric '29.5oops'","kind":"metric","input":"29.5oops","expected":null}
