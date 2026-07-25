@@ -253,3 +253,4 @@
 {"name":"reject metric '98.5e+'","kind":"metric","input":"98.5e+","expected":null}
 {"name":"parse metric '107.125e2'","kind":"metric","input":"107.125e2","expected":10712.5}
 {"name":"parse metric ' 15.5 '","kind":"metric","input":" 15.5 ","expected":15.5}
+{"name":"parse metric '-16.125e2'","kind":"metric","input":"-16.125e2","expected":-1612.5}
