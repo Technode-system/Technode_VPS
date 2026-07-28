@@ -261,3 +261,4 @@
 {"name":"reject metric '-28.125 litres'","kind":"metric","input":"-28.125 litres","expected":null}
 {"name":"reject metric '71oops'","kind":"metric","input":"71oops","expected":null}
 {"name":"reject metric '-7.125e'","kind":"metric","input":"-7.125e","expected":null}
+{"name":"reject metric '-58.125/s'","kind":"metric","input":"-58.125/s","expected":null}
