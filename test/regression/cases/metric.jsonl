@@ -266,3 +266,4 @@
 {"name":"reject metric '109.5 litres'","kind":"metric","input":"109.5 litres","expected":null}
 {"name":"reject metric '-88.5%'","kind":"metric","input":"-88.5%","expected":null}
 {"name":"reject metric '-84.5%'","kind":"metric","input":"-84.5%","expected":null}
+{"name":"reject metric '-13e'","kind":"metric","input":"-13e","expected":null}
