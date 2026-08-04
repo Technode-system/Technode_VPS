@@ -267,3 +267,4 @@
 {"name":"reject metric '-88.5%'","kind":"metric","input":"-88.5%","expected":null}
 {"name":"reject metric '-84.5%'","kind":"metric","input":"-84.5%","expected":null}
 {"name":"reject metric '-13e'","kind":"metric","input":"-13e","expected":null}
+{"name":"reject metric '119.5L'","kind":"metric","input":"119.5L","expected":null}
