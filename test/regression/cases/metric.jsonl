@@ -273,3 +273,4 @@
 {"name":"reject metric '71.5,000'","kind":"metric","input":"71.5,000","expected":null}
 {"name":"reject metric '24,000'","kind":"metric","input":"24,000","expected":null}
 {"name":"reject metric '19.125,000'","kind":"metric","input":"19.125,000","expected":null}
+{"name":"reject metric '50%'","kind":"metric","input":"50%","expected":null}
