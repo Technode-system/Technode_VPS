@@ -270,3 +270,4 @@
 {"name":"reject metric '119.5L'","kind":"metric","input":"119.5L","expected":null}
 {"name":"reject metric '6e+'","kind":"metric","input":"6e+","expected":null}
 {"name":"reject metric '-76.5 litres'","kind":"metric","input":"-76.5 litres","expected":null}
+{"name":"reject metric '71.5,000'","kind":"metric","input":"71.5,000","expected":null}
