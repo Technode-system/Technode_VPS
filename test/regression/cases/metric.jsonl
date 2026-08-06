@@ -274,3 +274,4 @@
 {"name":"reject metric '24,000'","kind":"metric","input":"24,000","expected":null}
 {"name":"reject metric '19.125,000'","kind":"metric","input":"19.125,000","expected":null}
 {"name":"reject metric '50%'","kind":"metric","input":"50%","expected":null}
+{"name":"parse metric ' -24.125 '","kind":"metric","input":" -24.125 ","expected":-24.125}
