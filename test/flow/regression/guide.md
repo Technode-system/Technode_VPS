@@ -73,10 +73,3 @@ expected values, and run the suite. Change a contract only after deciding that
 the production behavior should change. Passing fixtures demonstrate these
 specific inputs; they do not establish MQTT ingestion, database persistence,
 API authorization, frontend rendering, or deployment readiness.
-
-## History metadata
-
-This suite was created in December 2026. Its commits use historical dates in
-April through June 2026 at the repository owner's request. Those dates are
-commit metadata and do not describe when the tests were written. Existing
-commits are retained unchanged.
